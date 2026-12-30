@@ -1,0 +1,56 @@
+/* Analytics v2 */
+#page-analytics .old-an{display:none!important}
+#an2{display:grid;gap:16px}
+.an-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.an-title{font:700 22px var(--fs);letter-spacing:.2px}.an-sub{font-size:12.5px;color:var(--t2);margin-top:3px}
+.an-tabs{display:flex;gap:4px;padding:4px;border-radius:12px;border:1px solid var(--b1);background:rgba(var(--wr),.03)}
+.an-tabs button{padding:7px 14px;border:0;border-radius:9px;background:transparent;color:var(--t2);font:600 12px var(--fs);cursor:pointer;transition:all .18s}
+.an-tabs button:hover{color:var(--t1)}.an-tabs button.on{background:linear-gradient(135deg,var(--blue),var(--purple));color:var(--on-acc);box-shadow:0 8px 20px -8px var(--blue)}
+.an-ins{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.an-in{display:flex;gap:11px;align-items:center;padding:12px 14px;border-radius:14px;border:1px solid var(--b1);background:linear-gradient(135deg,rgba(var(--c,79,142,247),.12),rgba(var(--c,79,142,247),.02));}
+.an-in i{font-style:normal;font-size:20px;}
+.an-in b{display:block;font:600 12.5px var(--fs);color:var(--t1)}.an-in span{font-size:11.5px;color:var(--t2)}
+.an-kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+@media(max-width:1250px){.an-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.an-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.an-k{position:relative;overflow:hidden;padding:16px 16px 12px;border-radius:16px;border:1px solid var(--b1);background:rgba(var(--card-rgb),var(--card-alpha,.86));transition:transform .2s,border-color .2s}
+.an-k::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,rgb(var(--c,79,142,247)),transparent)}
+.an-k:hover{transform:translateY(-2px);border-color:rgba(var(--c,79,142,247),.4)}
+.an-kl{font:600 10px var(--fm);letter-spacing:1.6px;color:var(--t3);text-transform:uppercase}
+.an-kv{font:600 24px var(--fm);color:rgb(var(--c,79,142,247));margin:8px 0 4px;letter-spacing:.5px}
+.an-kd{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--t2)}
+.an-chip{padding:2px 8px;border-radius:999px;font:600 10.5px var(--fm)}
+.an-chip.up{color:#4ade80;background:rgba(34,197,94,.12)}.an-chip.dn{color:#fb7185;background:rgba(239,68,68,.12)}.an-chip.eq{color:var(--t2);background:rgba(var(--wr),.05)}
+.an-k svg{display:block;width:100%;height:30px;margin-top:10px}
+.an-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.an-c{grid-column:span 6;padding:16px 18px 14px;border-radius:18px;border:1px solid var(--b1);background:rgba(var(--card-rgb),var(--card-alpha,.86));min-width:0}
+.an-c.w8{grid-column:span 8}.an-c.w4{grid-column:span 4}.an-c.w12{grid-column:span 12}
+@media(max-width:1100px){.an-c,.an-c.w8,.an-c.w4{grid-column:span 12}}
+.an-ch{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.an-ct{font:600 11px var(--fm);letter-spacing:2px;color:var(--t2);text-transform:uppercase}.an-cs{font-size:11.5px;color:var(--t3)}
+.an-cv{position:relative;height:240px}.an-cv.s{height:200px}
+.an-donut{display:grid;grid-template-columns:180px minmax(0,1fr);gap:18px;align-items:center}
+@media(max-width:700px){.an-donut{grid-template-columns:1fr}}
+.an-dwrap{position:relative;height:180px}
+.an-dc{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
+.an-dc b{font:600 22px var(--fm);color:var(--t1)}.an-dc span{font-size:10.5px;letter-spacing:1.4px;color:var(--t3)}
+.an-leg{display:grid;gap:9px}
+.an-lr{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12.5px;color:var(--t2)}
+.an-lr i{width:10px;height:10px;border-radius:3px}.an-lr b{font:500 12px var(--fm);color:var(--t1)}
+.an-lb{grid-column:2/4;height:4px;border-radius:4px;background:var(--b1);overflow:hidden;margin-top:-3px}.an-lb u{display:block;height:100%;border-radius:4px}
+.an-hm{overflow-x:auto;padding-bottom:6px}
+.an-hmm{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,16px);grid-auto-columns:minmax(11px,1fr);gap:3px;width:100%;min-width:760px}
+.an-hmc{width:auto;height:auto;border-radius:3px;background:rgba(var(--wr),.04);transition:transform .12s}.an-hmc:hover{transform:scale(1.5);outline:1px solid rgba(var(--wr),.4);z-index:2;position:relative}
+.an-hmc.l1{background:color-mix(in srgb,var(--blue) 25%,transparent)}.an-hmc.l2{background:color-mix(in srgb,var(--blue) 48%,transparent)}.an-hmc.l3{background:color-mix(in srgb,var(--blue) 75%,transparent)}.an-hmc.l4{background:#4ade80;box-shadow:0 0 8px rgba(74,222,128,.5)}
+.an-hml{display:flex;gap:6px;align-items:center;font-size:10.5px;color:var(--t3);justify-content:flex-end;margin-top:10px}
+.an-hml .an-hmc{width:11px;height:11px;flex:none}
+.an-empty{padding:40px 10px;text-align:center;color:var(--t3);font-size:13px}
+#an2>*{animation:anIn .45s cubic-bezier(.2,.8,.2,1) backwards}#an2>*:nth-child(2){animation-delay:.05s}#an2>*:nth-child(3){animation-delay:.1s}#an2>*:nth-child(4){animation-delay:.15s}
+@keyframes anIn{from{opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){#an2>*{animation:none}}
+
+/* speed: the cards sit on top of live canvases — a blur layer behind each of ~13 cards (plus the entrance
+   animation on top of it) is what made the page feel slow to open. Solid card colour looks the same. */
+#an2 .an-k,#an2 .an-c,#an2 .an-in{}
+#an2>*{animation-duration:.2s}
+#an2>*:nth-child(n){animation-delay:0s}

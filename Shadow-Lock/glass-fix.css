@@ -1,0 +1,74 @@
+/* Surfaces that ignored the Card opacity and Card blur sliders. Same recipe as appearance.css:
+   the fill's alpha follows the slider, and blur only turns on when the slider is above zero. */
+html body :is(.hp-sum,.ap-empty,.fl-strip,.rv-empty,.pp-tabs,.ct-card,.ct-add,.gd-hero,.gd-step,.gd-card,.gd details,.gd-link,.dg-list,#page-analytics .nx-wrap :is(.nx-col,.nx-tbl-wrap,.nx-story)):not(#shadow-opacity-specificity-boost){
+  background:var(--ux-panel-fill)!important}
+html body :is(.ct-sum>div,.ct-stat,.ct-pill,#page-analytics .nx-wrap :is(.nx-card,.nx-task-card,.nx-gcard,.nx-task-stats>div,.nx-tbl th)):not(#shadow-opacity-specificity-boost){
+  background:var(--ux-tile-fill)!important}
+html:not([data-cb="0"]) body :is(.hp-sum,.ap-empty,.fl-strip,.rv-empty,.pp-tabs,.ct-card,.ct-add,.ct-sum>div,.gd-hero,.gd-step,.gd-card,.gd details,.gd-link,.dg-list,#page-analytics .nx-wrap :is(.nx-col,.nx-tbl-wrap,.nx-story,.nx-card,.nx-task-card,.nx-gcard,.nx-task-stats>div)):not(#shadow-opacity-specificity-boost){
+  -webkit-backdrop-filter:blur(var(--card-blur,18px)) saturate(125%)!important;
+  backdrop-filter:blur(var(--card-blur,18px)) saturate(125%)!important}
+
+/* ---- Blur from the first frame ----
+   An element that animates opacity or clip-path (or keeps an animation applied after it ends with fill "both") becomes a
+   "backdrop root": every blurred card inside it stops blurring until the animation is gone. That is why blur showed up late
+   (Quest Board) or never (calendar tabs). Same motion, slide only, nothing held after the end. */
+@keyframes flPage{from{transform:translateY(8px)}to{transform:none}}
+@keyframes slPage{from{transform:translateY(14px) scale(.995)}to{transform:none}}
+@keyframes slRise{from{transform:translateY(18px)}to{transform:none}}
+@keyframes nxPage{from{transform:translateY(12px)}to{transform:none}}
+@keyframes nxFade{from{transform:translateY(6px)}to{transform:none}}
+.page.on,.page.nx-enter,body.nx-ready .page.nx-enter,.nx-body.nx-in,.page.on .mg>*,.page.on .sg>*,.page.on .qg>*,.page.on #hlist>*,.page.on #qlist>*{animation-fill-mode:backwards!important}
+
+/* ---- Focus timer: "Working on" plan picker ---- */
+html body .ft-planbox:not(#shadow-opacity-specificity-boost),html:not([data-cb="0"]) body .ft-planbox:not(#shadow-opacity-specificity-boost){
+  background:none!important;border:0!important;box-shadow:none!important;padding:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.ft-planbox{margin-top:10px}
+.ft-planbox .fz-l{display:flex;flex-direction:column;gap:6px;font-size:9.5px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:var(--t3);font-family:inherit}
+.ft-planbox .fz-l .ft-mut{font-size:inherit;font-weight:600;letter-spacing:inherit;text-transform:uppercase;opacity:.75}
+.ft-planbox select,.ft-planbox select.fs{
+  width:100%;min-height:40px;padding:10px 36px 10px 12px;border-radius:10px;cursor:pointer;
+  background-color:rgba(0,0,0,.28);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%239aa6c0' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 13px center;background-size:12px 8px;
+  border:1px solid rgba(255,255,255,.08);color:var(--t1);outline:none;-webkit-appearance:none;appearance:none;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0;text-transform:none;
+  transition:border-color .15s,background-color .15s}
+.ft-planbox select:hover{border-color:rgba(255,255,255,.18)}
+.ft-planbox select:focus{border-color:var(--acc)}
+.ft-planbox select option{background:#10141f;color:#e8ecf7;font-weight:500}
+
+/* ---- Music control in the top bar: always reachable ----
+   workflow.css hid it on any window under 1500px wide, so most laptops never saw it. It now stays, and only shrinks:
+   full pill on wide screens, buttons only on medium screens, play button + icon on small ones. */
+html body .topbar #sm-tb{display:inline-flex!important}
+@media (max-width:1360px){html body .topbar #sm-tb .sm-pt,html body .topbar #sm-tb .sm-pdiv{display:none!important}}
+@media (max-width:640px){html body .topbar #sm-tb [data-smp="prev"],html body .topbar #sm-tb [data-smp="next"]{display:none!important}}
+
+/* ---- Pomodoro setup: a visible button instead of a tiny link ---- */
+.ft-pre.ft-setup{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ba,rgba(120,170,255,.55));background:color-mix(in srgb,var(--blue,#4f8ef7) 14%,transparent);color:var(--t1)}
+.ft-pre.ft-setup:hover{background:color-mix(in srgb,var(--blue,#4f8ef7) 26%,transparent)}
+.ft-lens-d summary{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;border:1px solid var(--ba,rgba(120,170,255,.45));background:color-mix(in srgb,var(--blue,#4f8ef7) 12%,transparent);color:var(--t1);font-weight:600;font-size:12.5px;list-style:none;cursor:pointer}
+.ft-lens-d summary::-webkit-details-marker{display:none}
+.ft-lens-d summary::before{content:"\2699";font-size:14px}
+.ft-lens-d summary::after{content:"\25BE";opacity:.7;transition:transform .2s}
+.ft-lens-d[open] summary::after{transform:rotate(180deg)}
+.ft-lens-d summary:hover{background:color-mix(in srgb,var(--blue,#4f8ef7) 22%,transparent)}
+#ft-pres{display:flex;flex-wrap:wrap;gap:8px;max-width:100%;position:relative;z-index:2}
+#ft-pres .ft-pre.ft-setup{flex:1 1 100%;justify-content:center;margin-top:2px}
+
+/* ---- Calendar week cards: keep content inside narrow day columns ---- */
+#page-calendar .cw{min-width:0;overflow:hidden;padding:12px 9px;gap:8px}
+#page-calendar .cw-top{min-width:0;flex-wrap:nowrap}
+#page-calendar .cw-ring{width:28px;height:28px;flex:none}
+#page-calendar .cw-n{font-size:calc(22px * var(--font-scale,1))}
+#page-calendar .cw-meta{display:flex;flex-wrap:wrap;gap:1px 6px;align-items:baseline;min-width:0}
+#page-calendar .cw-meta span{font-size:.82em;opacity:.75}
+#page-calendar .cw-it{flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+#page-calendar .cw-it span{max-width:100%}
+#page-calendar .cw-it b{font-size:.85em}
+#page-calendar .cw-empty{overflow-wrap:anywhere}
+
+/* ---- Overflow fixes found by an automatic audit at 1280px wide ---- */
+@media (max-width:1500px){.an-donut{grid-template-columns:minmax(0,1fr)!important;justify-items:center}.an-dwrap{width:180px;max-width:100%}}
+.spp-bars{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px!important;align-items:end}
+.spp-bar{min-width:0!important;width:100%;overflow:hidden}
+.spp-bar i{max-width:100%}

@@ -1,0 +1,12 @@
+/* Smoothness pass v5: keep rendering styles stable during native scrolling. */
+html.is-hidden *,html.is-hidden *::before,html.is-hidden *::after{animation-play-state:paused!important}
+.card{contain:layout style}
+.content{contain:layout style;-webkit-overflow-scrolling:touch}
+
+/* Do not disable pointer events or cancel transitions globally during scroll.
+   Those overrides can interfere with nested scrolling and trigger visual flashes. */
+.fz-ringwrap .fg,.fz-day .bar i,.fz-bar i,.fz-lvl-bar i{will-change:auto}
+.fz-hero,.fz-btn.primary{transform:translateZ(0)}
+
+/* The ambient glow had a visible rectangular edge: fade it into the card. */
+#page-focus::before{inset:-40px -40px auto;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent);border-radius:40px}

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Shadow Lock</title>
+<script src="vibes.js"></script>
+<script src="sfx.js"></script>
+<link rel="stylesheet" href="fonts.css" />
+<link rel="stylesheet" href="popup.css" />
+<link rel="stylesheet" href="tour.css" />
+</head>
+<body>
+  <div class="popup" id="popup">
+    <div class="aura" aria-hidden="true"></div>
+
+    <header class="header">
+      <div class="brand">
+        <div class="icon-badge">
+          <svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M16 2.5 29.5 16 16 29.5 2.5 16Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 9.5 22.5 16 16 22.5 9.5 16Z" fill="currentColor"/></svg>
+        </div>
+        <div class="brand-text">
+          <div class="title">Shadow Lock</div>
+          <div class="subtitle" id="hunter-line">Plan · Focus · Reflect</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="shadow-btn" class="icon-btn" title="Open Shadow Lock" aria-label="Open Shadow Lock">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg>
+        </button>
+        <button id="settings-icon-btn" class="icon-btn" title="Blocking settings" aria-label="Blocking settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="tiles">
+      <button type="button" class="tile tile-lock" id="lock-btn" title="Lock now / open blocking settings" data-on="0">
+        <span class="tile-ic" id="lock-emoji"></span>
+        <span class="tile-main" id="lock-state">Locked</span>
+        <span class="tile-sub" id="lock-sub">0 sites allowed</span>
+      </button>
+      <div class="tile">
+        <span class="tile-ic"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <span class="tile-main" id="stat-count">0</span>
+        <span class="tile-sub">Blocked today</span>
+      </div>
+      <div class="tile">
+        <span class="tile-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+        <span class="tile-main" id="stat-time">0m</span>
+        <span class="tile-sub">Time saved</span>
+      </div>
+    </section>
+
+    <section class="hero" id="hero">
+      <div class="hero-top">
+        <div class="subject-wrap">
+          <label for="subject-select" class="subject-label">Subject</label>
+          <select id="subject-select" class="subject-select"><option value="_none">No subject</option></select>
+          <svg class="subject-caret" width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 5 5 5-5"/></svg>
+        </div>
+        <span class="state-pill" id="subject-state-label">Ready</span>
+      </div>
+      <div class="add-subject-row" id="add-subject-row" hidden>
+        <input type="text" id="add-subject-input" maxlength="40" placeholder="New subject name" aria-label="New subject name" autocomplete="off" />
+        <button type="button" id="add-subject-ok" class="mini-btn mini-btn-primary">Add</button>
+        <button type="button" id="add-subject-cancel" class="mini-btn" aria-label="Cancel">&#10005;</button>
+      </div>
+      <div class="popup-note" id="popup-note" hidden role="status"></div>
+
+      <div class="timer-stage">
+        <div class="timer-ring-wrap">
+          <svg class="timer-ring" viewBox="0 0 200 200"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--accent,#4f8ef7)"/><stop offset="1" style="stop-color:var(--purple,#7c5cdb)"/></linearGradient></defs>
+            <circle class="timer-ring-track" cx="100" cy="100" r="88"></circle>
+            <circle class="timer-ring-fill" id="ring-fill" cx="100" cy="100" r="88"></circle>
+          </svg>
+          <div class="timer-center">
+            <div class="timer-display" id="timer-display">00:00</div>
+            <div class="timer-caption">Focus time</div>
+            <div class="timer-goal" id="timer-goal">0% of goal</div>
+          </div>
+        </div>
+        <div class="side">
+          <div class="chips" id="target-row" role="group" aria-label="Session target">
+            <button type="button" class="chip active" data-min="0">Free</button>
+            <button type="button" class="chip" data-min="25">25m</button>
+            <button type="button" class="chip" data-min="45">45m</button>
+            <button type="button" class="chip" data-min="60">60m</button>
+          </div>
+          <div class="controls-row">
+            <button id="timer-reset" class="ctrl-btn" title="Restart — save this run and start a new one" aria-label="Restart">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M16.5 10a6.5 6.5 0 11-2-4.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M16.5 3.5v4h-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button id="timer-toggle" class="ctrl-btn ctrl-btn-primary" title="Start" aria-label="Start or pause">
+              <svg id="play-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.5v11l9-5.5-9-5.5Z"/></svg>
+            </button>
+            <button id="timer-stop" class="ctrl-btn" title="Stop — save this run and reset to 00:00" aria-label="Stop and reset">
+              <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><rect x="4" y="4" width="12" height="12" rx="2.5"/></svg>
+            </button>
+          </div>
+          <div class="block-choice" id="block-choice" role="status" aria-live="polite" hidden></div>
+          <div class="today-row"><span class="flame footer-emoji"><svg viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.2 2-4.2.3 1.4 1 2 1.8 2.2C10.5 8.4 11 5.6 12 3Z"/></svg></span><span id="streak-text">0 day streak</span></div>
+        </div>
+      </div>
+
+      <div class="hero-foot">
+        <span class="motiv" id="motiv" data-tone="blue"><span id="motiv-i"></span><span id="motiv-t"></span></span>
+        <span class="hero-meta"><span id="goal-pct">0% of goal</span><i></i><span id="timer-today">Today: 0m</span></span>
+      </div>
+    </section>
+
+    <section class="shadow-card" id="shadow-card" hidden>
+      <button type="button" class="sc-head" id="sc-toggle" aria-expanded="false">
+        <span class="sc-lv" id="sc-lvl">LV 1</span>
+        <span class="sc-xp" id="sc-xp">0 XP today</span>
+        <svg class="sc-caret" width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 5 5 5-5"/></svg>
+      </button>
+      <div class="sc-bar"><i id="sc-fill"></i></div>
+      <div class="sc-more"><div class="sc-inner">
+        <div class="sc-row"><span>Habits today</span><b id="sc-habits">0/0</b></div>
+        <div class="sc-next" id="sc-next"></div>
+        <div class="sc-week" id="sc-week"></div>
+      </div></div>
+    </section>
+
+    <figure class="quote-card" aria-label="Today's thought">
+      <blockquote><p id="quote-text">&ldquo;Loading&hellip;&rdquo;</p></blockquote>
+      <figcaption id="quote-author"></figcaption>
+    </figure>
+
+    <button id="open-settings" class="btn-open">
+      <span>Open Shadow Lock</span>
+      <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+    </button>
+  </div>
+
+  <script src="theme.js"></script>
+  <script src="quotes.js"></script>
+  <script src="fx.js"></script>
+  <script src="storage.js"></script>
+  <script src="config.js"></script>
+  <script src="driveSync.js"></script>
+  <script src="popup.js"></script>
+  <script src="tourkit.js"></script>
+  <script src="popup-tour.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+/* Loading screen v4 — paints before any script runs (this file is tiny and linked first in <head>). */
+html #boot{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0;overflow:hidden;background:var(--bg0,#07080d);transition:opacity .32s ease,transform .32s ease,visibility 0s .32s}
+html #boot.out{opacity:0;transform:scale(1.03);visibility:hidden;pointer-events:none}
+#boot .bt-glow{position:absolute;width:760px;height:760px;border-radius:50%;left:50%;top:44%;transform:translate(-50%,-50%);background:radial-gradient(circle,color-mix(in srgb,var(--blue,var(--blue,#4f8ef7)) 22%,transparent),color-mix(in srgb,var(--purple,#7c5cdb) 10%,transparent) 40%,transparent 68%);animation:btGlow 4s ease-in-out infinite;pointer-events:none}
+#boot .bt-grid{position:absolute;inset:0;opacity:.5;background-image:linear-gradient(color-mix(in srgb,var(--blue,var(--blue,#4f8ef7)) 6%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--blue,var(--blue,#4f8ef7)) 6%,transparent) 1px,transparent 1px);background-size:46px 46px;-webkit-mask-image:radial-gradient(circle at 50% 44%,#000,transparent 62%);mask-image:radial-gradient(circle at 50% 44%,#000,transparent 62%)}
+#boot .bt-stage{position:relative;width:168px;height:168px;display:grid;place-items:center;margin-bottom:30px}
+#boot .bt-ring{position:absolute;inset:0;border-radius:50%;border:1px solid color-mix(in srgb,var(--blue,var(--blue,#4f8ef7)) 22%,transparent)}
+#boot .bt-ring.r2{inset:16px;border-style:dashed;border-color:color-mix(in srgb,var(--purple,#7c5cdb) 28%,transparent);animation:btSpin 14s linear infinite reverse}
+#boot .bt-orbit{position:absolute;inset:0;animation:btSpin 2.6s linear infinite}
+#boot .bt-orbit i{position:absolute;left:50%;top:-4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--blue,#4f8ef7);box-shadow:0 0 14px 3px color-mix(in srgb,var(--blue,var(--blue,#4f8ef7)) 80%,transparent)}
+#boot .bt-orbit.o2{animation-duration:4.4s;animation-direction:reverse;inset:16px}
+#boot .bt-orbit.o2 i{background:var(--purple,#a78bfa);box-shadow:0 0 14px 3px rgba(167,139,250,.8);width:6px;height:6px;margin-left:-3px;top:-3px}
+#boot .bt-emb{width:78px;height:78px;overflow:visible;animation:btFloat 3s ease-in-out infinite}
+#boot .bt-emb .bto{stroke-dasharray:92;stroke-dashoffset:92;animation:btDraw 1.1s .1s cubic-bezier(.4,0,.2,1) forwards}
+#boot .bt-emb .btm{opacity:0;transform-origin:16px 16px;animation:btPop .5s .75s cubic-bezier(.3,1.5,.5,1) forwards}
+#boot .bt-emb .btc{opacity:0;animation:btPop .4s 1s ease forwards}
+#boot .bt-word{font:700 22px/1 "JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:11px;text-indent:11px;background:linear-gradient(90deg,#fff 0%,color-mix(in srgb,var(--blue,#4f8ef7) 55%,#fff) 40%,color-mix(in srgb,var(--purple,#7c5cdb) 55%,#fff) 60%,#fff 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:btShine 2.6s linear infinite}
+#boot .bt-sub{margin-top:10px;font:600 10px "JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:4px;text-indent:4px;color:var(--t3,#4a5370)}
+#boot .bt-bar{position:relative;width:220px;height:3px;margin-top:30px;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden}
+#boot .bt-bar i{position:absolute;inset:0;width:0;border-radius:3px;background:linear-gradient(90deg,var(--blue,#4f8ef7),var(--purple,#a78bfa),var(--blue,#4f8ef7));background-size:200% 100%;animation:btFill 2.4s cubic-bezier(.2,.7,.2,1) forwards,btShine 1.2s linear infinite}
+#boot.out .bt-bar i{width:100%!important;animation:none}
+#boot .bt-stat{margin-top:14px;height:14px;font:500 11px "JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:1.2px;color:var(--t2,#8892a8)}
+#boot .bt-tip{position:absolute;bottom:34px;left:0;right:0;text-align:center;font:400 12px Inter,system-ui,sans-serif;color:var(--t3,#4a5370);padding:0 24px}
+@keyframes btSpin{to{transform:rotate(360deg)}}
+@keyframes btGlow{50%{transform:translate(-50%,-50%) scale(1.12);opacity:.8}}
+@keyframes btFloat{50%{transform:translateY(-4px)}}
+@keyframes btDraw{to{stroke-dashoffset:0}}
+@keyframes btPop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+@keyframes btShine{to{background-position:-220% 0}}
+@keyframes btFill{0%{width:0}60%{width:78%}100%{width:92%}}
+@media(prefers-reduced-motion:reduce){#boot *{animation-duration:.01ms!important;animation-iteration-count:1!important}#boot .bt-emb .bto{stroke-dashoffset:0}#boot .bt-emb .m,#boot .bt-emb .btc{opacity:1}}

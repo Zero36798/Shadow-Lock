@@ -1,0 +1,99 @@
+/* Shadow Lock — unified surface + motion layer (loads LAST, single owner of: glass, page motion, scroll).
+   Older blocks in shadow.html may still set these properties; this file wins on purpose so that
+   every panel looks the same. Tune the look with the 4 variables below. */
+
+:root{
+  --tb-ease:cubic-bezier(.22,1,.36,1);
+  --tb-fill:rgba(var(--card-rgb),var(--card-alpha,.86));   /* every top-level panel */
+  --tb-blur:min(var(--card-blur,14px),14px);               /* frosted glass strength (wallpaper only) */
+  --tb-inner:rgba(var(--wr),.035);                         /* tiles that live INSIDE a panel */
+  --tb-inner-line:rgba(var(--wr),.07);
+}
+
+/* ===== scrolling ===== */
+html,.content,.sb-scroll{scroll-behavior:auto!important}
+.content{overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;scrollbar-gutter:stable;will-change:scroll-position;
+  padding-bottom:96px}                    /* last card can scroll clear of the floating stopwatch pill */
+.sb-scroll{will-change:scroll-position}
+
+/* ===== LEVEL 1: top-level panels — identical fill, identical glass ===== */
+.card,.qcard,.acard,.ast,.ccard,.hmout,.rcard,.ssec,.nlayout,
+.command-head,.command-panel,.ap-hero,.asc-hero,.ap-tip,.ap-tier,.ap-ledger,.mg-titles,.lock-hero{
+  background-color:var(--tb-fill)!important;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+/* frosted only when there is a wallpaper to frost (smooth gradients look identical without it, and cost 10x less) */
+body[style*="url("] :is(.command-head,.ap-hero,.asc-hero,.mg-titles){
+  -webkit-backdrop-filter:blur(var(--tb-blur)) saturate(128%);
+  backdrop-filter:blur(var(--tb-blur)) saturate(128%);
+}
+/* the user's blur slider at 0 means "no glass" */
+html[data-cb="0"] :is(.command-head,.ap-hero,.asc-hero,.mg-titles){
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  }
+
+/* ===== LEVEL 2: anything nested in a panel — flat tint, never its own blur (double blur = "transparent/odd" cards) ===== */
+html body :is(.card,.qcard,.acard,.ssec,.nlayout,.command-head,.command-panel,.ap-hero,.asc-hero,.lock-hero,.mg-titles) :is(.card,.qcard,.acard,.ast,.ccard,.rcard,.ssec,.command-panel,.ap-tip,.ap-tier,.ap-ledger){
+  background-color:var(--tb-inner)!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+html body :is(.stat-box,.snapshot-stat,.command-next,.ap-metrics>div,.asc-metric,.ap-level,.asc-level,.vibe-card,.ap-contrast-report,.ap-care-report,.mg-next){
+  background-color:var(--tb-inner)!important;border-color:var(--tb-inner-line);
+  }
+.vibe-card.on{background-color:var(--bd)!important}
+
+/* ===== bars: sidebar + topbar must stay frosted (text sits on the wallpaper) ===== */
+#sidebar{}
+.topbar{
+  background:linear-gradient(180deg,rgba(var(--card-rgb),.88),rgba(var(--card-rgb),.72))!important}
+
+/* ===== layout fix: Focus page lower row used 1fr/1fr while the row above uses 1.35fr/1fr ===== */
+#page-focus .fz-two{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important}
+@media(max-width:1000px){#page-focus .fz-two{grid-template-columns:minmax(0,1fr)!important}}
+
+/* ===== page motion: ONE system ===== */
+/* fill-mode is "backwards" on purpose: a leftover transform on .page would trap position:fixed children and shift them */
+.page.on{animation:tbPage .32s var(--tb-ease) backwards!important}
+@keyframes tbPage{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
+body[style*="url("] .page.on{animation:tbPageT .3s var(--tb-ease) backwards!important}   /* opacity on .page would pop glass in late */
+@keyframes tbPageT{from{transform:translate3d(0,8px,0)}to{transform:none}}
+@media(prefers-reduced-motion:no-preference){
+  body:not([style*="url("]) :is(.page.on .mg>*,.page.on .sg>*,.page.on .qg>*){animation:tbRise .4s var(--tb-ease) backwards!important;animation-delay:calc(min(var(--i,0),6) * 34ms)!important}
+  body:not([style*="url("]) :is(.page.on #hlist>*,.page.on #qlist>*){animation:tbRise .34s var(--tb-ease) backwards!important;animation-delay:calc(min(var(--i,0),6) * 22ms)!important}
+  @keyframes tbRise{from{opacity:0;transform:translate3d(0,12px,0)}to{opacity:1;transform:none}}
+  body[style*="url("] :is(.page.on .mg>*,.page.on .sg>*,.page.on .qg>*,.page.on #hlist>*,.page.on #qlist>*){animation:none!important}
+}
+.content{view-transition-name:none!important}
+::view-transition-old(shadow-content),::view-transition-new(shadow-content){animation:none!important}
+
+/* ===== interaction ===== */
+.card{transition:transform .26s var(--tb-ease),border-color .2s ease,box-shadow .26s ease,opacity .2s ease}
+.btn:active,.tbb:active,.sfb:active,.chip:active{transform:scale(.97);transition-duration:.08s}
+.nav-pill{will-change:transform,height;transition:transform .42s var(--tb-ease),height .42s var(--tb-ease),opacity .2s ease}
+.toast,.modal{will-change:transform,opacity}
+.moverlay{background:rgba(var(--bg0-rgb,7,8,13),.7)!important}
+.toast{background:rgba(var(--card-rgb),.96)!important}
+
+/* ===== pause decorative loops while scrolling / hidden ===== */
+html.is-scrolling body::before,html.is-scrolling body::after{animation-play-state:paused!important}
+html.is-hidden *{animation-play-state:paused!important}
+
+@media(prefers-reduced-motion:reduce){.page.on,.page.on *{animation:none!important}}
+
+/* ===== Analytics: glass must be there from frame 1 =====
+   opacity on an ancestor (#an2 fade, anIn keyframes, .an-refresh dim) turns it into a "backdrop root",
+   so the cards' blur only appeared after the fade finished. Use transform-only motion here instead. */
+#an2,#an2.an-refresh{opacity:1!important;transition:none!important}
+#an2>*{animation:tbAn .38s var(--tb-ease) backwards!important}
+#an2>*:nth-child(2){animation-delay:.04s!important}#an2>*:nth-child(3){animation-delay:.08s!important}#an2>*:nth-child(4){animation-delay:.12s!important}
+@keyframes tbAn{from{transform:translate3d(0,10px,0)}to{transform:none}}
+#an2.an-refresh .an-k,#an2.an-refresh .an-c{filter:saturate(.8)}
+/* same surface system as every other panel */
+.an-k,.an-c,.an-in{background-color:var(--tb-fill)!important;}
+body[style*="url("] :is(.an-k,.an-c,.an-in){}
+html[data-cb="0"] :is(.an-k,.an-c,.an-in){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#an2 canvas{transition:none!important}
+#page-analytics .page-fade,#page-analytics{will-change:auto}

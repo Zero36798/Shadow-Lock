@@ -1,0 +1,52 @@
+/* Shadow Lock — ultra-smooth interaction layer (loads LAST).
+   1. Every control: instant press feedback, GPU-only transitions, no 300 ms tap delay.
+   2. Modals fade/scale in AND out (they used to vanish instantly on close).
+   3. Lists no longer replay their entrance animation on every click (only when a page is entered).
+   4. Visible keyboard focus + soft input focus glow.  */
+:root{--ul-ease:cubic-bezier(.22,1,.36,1)}
+html{-webkit-tap-highlight-color:transparent;text-rendering:optimizeLegibility}
+button,.btn,.ni,.chip,.tbb,.sfb,.icb,.vt,.cnb,.fz-btn,.fz-chip,.cd,.cw,[role=button],summary,label[for]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+
+/* ---- 1. press + hover feedback (transform/opacity/colour only) ---- */
+.btn,.tbb,.sfb,.icb,.chip,.fz-btn,.fz-chip,.ni,.vt,.mg-pill{
+  transition:transform .2s var(--ul-ease),background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .25s ease,opacity .2s ease}
+.btn:active,.tbb:active,.sfb:active,.icb:active,.chip:active,.fz-btn:active,.fz-chip:active,.ni:active,.vt:active,.mg-pill:active{transform:scale(.96);transition-duration:.07s}
+.btn:not(:disabled):hover{transform:translateY(-1px)}
+.btn:not(:disabled):active{transform:scale(.96)}
+.ni:hover{transform:translateX(2px)}
+.ni:active{transform:scale(.97)}
+button:disabled,.btn:disabled{cursor:not-allowed}
+
+/* ---- focus: visible for keyboard, quiet for mouse ---- */
+:focus{outline:none}
+:focus-visible{outline:2px solid color-mix(in srgb,var(--blue) 80%,transparent);outline-offset:2px;border-radius:inherit}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea,.fi{transition:border-color .2s ease,box-shadow .25s ease,background-color .2s ease}
+input:not([type=range]):not([type=checkbox]):not([type=radio]):focus,select:focus,textarea:focus,.fi:focus{
+  border-color:color-mix(in srgb,var(--blue) 65%,transparent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 16%,transparent)}
+
+/* ---- 2. modals: smooth in, smooth out ---- */
+.moverlay:not(#disable-modal){display:flex!important;visibility:hidden;opacity:0;pointer-events:none;animation:none!important;
+  transition:opacity .22s ease,visibility 0s linear .24s}
+.moverlay.open:not(#disable-modal){visibility:visible;opacity:1;pointer-events:auto;transition:opacity .2s ease,visibility 0s}
+.moverlay:not(#disable-modal) .modal{opacity:0;transform:translate3d(0,16px,0) scale(.965);animation:none!important;
+  transition:transform .32s var(--ul-ease),opacity .2s ease}
+.moverlay.open:not(#disable-modal) .modal{opacity:1;transform:none}
+#lvlup{transition:opacity .3s ease}
+
+/* ---- 3. lists: entrance only when a page is entered, never on re-render ---- */
+html body:not([style*="url("]) .page.on:not(.entering) :is(.mg>*,.sg>*,.qg>*,#hlist>*,#qlist>*){animation:none!important}
+.page.on:not(.entering){animation:none!important}
+
+/* ---- toasts ---- */
+.toast{transition:transform .3s var(--ul-ease),opacity .2s ease}
+
+/* ---- calendar footer hint ---- */
+#page-calendar .cal-hint{margin-top:12px;padding-top:11px;border-top:1px solid var(--b2);text-align:center;font:600 calc(10px * var(--font-scale,1))/1.5 var(--fm);letter-spacing:.3px;color:var(--t3)}
+#page-calendar .cal-hint kbd{display:inline-block;padding:1px 6px;margin:0 1px;border-radius:6px;border:1px solid var(--b1);background:rgba(var(--wr),.05);font:inherit;color:var(--t2)}
+@media(max-width:760px){#page-calendar .cal-hint{display:none}}
+
+/* ---- respect reduced motion ---- */
+@media(prefers-reduced-motion:reduce){
+  .btn,.tbb,.sfb,.icb,.chip,.fz-btn,.fz-chip,.ni,.vt{transition:none!important}
+  .moverlay:not(#disable-modal),.moverlay:not(#disable-modal) .modal{transition:opacity .1s linear!important;transform:none!important}
+}

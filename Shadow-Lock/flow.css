@@ -1,0 +1,87 @@
+/* Shadow Lock — flow layer + UI refinement (loads last). Uses the existing theme tokens. */
+
+/* ---- Google sign-in hidden by default (toggle: Ctrl+K → "Show Google sign-in") ---- */
+body:not(.show-google) #gcal-card,
+body:not(.show-google) #sync-panel{display:none!important}
+
+/* ---- global refinement ---- */
+html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.page.on{animation:flPage .28s cubic-bezier(.2,.7,.2,1) both}
+@keyframes flPage{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{border-radius:16px;transition:transform .2s cubic-bezier(.2,.7,.2,1),border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-1px)}
+.btn{border-radius:11px;transition:transform .12s,filter .15s,box-shadow .2s,background .2s}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:scale(.97)}
+.btn-p{background:linear-gradient(135deg,var(--blue),color-mix(in srgb,var(--blue) 60%,var(--purple)))!important;box-shadow:0 6px 18px var(--glow-soft),0 0 0 1px color-mix(in srgb,var(--blue) 40%,transparent) inset}
+.btn-p:hover{box-shadow:0 8px 24px var(--glow)}
+.tbb{border-radius:11px;transition:transform .12s,background .2s}
+.tbb:active{transform:scale(.94)}
+.nl{letter-spacing:.16em;opacity:.8}
+.content{padding-bottom:110px}
+input,textarea,select{transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus,select:focus{box-shadow:var(--ring)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- greeting strip ---- */
+.fl-strip{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 14px;padding:18px 20px;border-radius:18px;border:1px solid var(--b1);background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--blue) 16%,transparent),transparent 60%),var(--bg2);box-shadow:var(--lift)}
+.fl-strip-t{font-size:20px;font-weight:700;color:var(--t1);letter-spacing:-.01em}
+.fl-strip-s{margin-top:3px;font-size:13px;color:var(--t3)}
+.fl-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* ---- flow dock ---- */
+
+/* ---- popovers, palette ---- */
+@keyframes flPop{from{opacity:0;transform:translate(-50%,10px) scale(.98)}to{opacity:1;transform:translate(-50%,0)}}
+.fl-pop-t{font-weight:700;font-size:15px;color:var(--t1)}
+.fl-overlay{position:fixed;inset:0;z-index:9500;background:rgba(4,7,14,.6);backdrop-filter:blur(6px);display:flex;justify-content:center;align-items:flex-start;padding-top:14vh;animation:flFade .15s both}
+@keyframes flFade{from{opacity:0}to{opacity:1}}
+.fl-pal{width:min(560px,calc(100vw - 24px));border-radius:18px;border:1px solid var(--b1);background:var(--bg3);box-shadow:0 30px 90px rgba(0,0,0,.6);padding:12px;display:flex;flex-direction:column;gap:8px;max-height:70vh}
+.fl-pal-in{font-size:16px;padding:14px 16px}
+.fl-list{display:flex;flex-direction:column;gap:2px;overflow:auto}
+.fl-cmd{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;background:transparent;color:var(--t2);text-align:left;font:inherit;font-size:14px;padding:11px 12px;border-radius:11px;cursor:pointer}
+.fl-cmd.on{background:color-mix(in srgb,var(--blue) 18%,transparent);color:var(--t1)}
+.fl-empty{padding:16px;color:var(--t3);font-size:13px;text-align:center}
+kbd{font:600 11px ui-monospace,Consolas,monospace;color:var(--t3);background:var(--bg1);border:1px solid var(--b1);border-radius:7px;padding:3px 7px;white-space:nowrap}
+.fl-help{padding:20px;gap:10px}
+.fl-help-row{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--t2)}
+.fl-help-row kbd{min-width:170px}
+
+/* ---- toast ---- */
+.fl-toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:9600;padding:11px 18px;border-radius:999px;background:var(--bg4);color:var(--t1);border:1px solid var(--b1);box-shadow:0 12px 40px rgba(0,0,0,.5);font-size:13px;animation:flPop .22s both;transition:opacity .4s}
+.fl-toast.out{opacity:0}
+
+/* ---- zen mode ---- */
+body.fl-zen #sidebar,body.fl-zen .topbar{display:none!important}
+body.fl-zen #main{margin-left:0!important;max-width:1100px;margin-inline:auto}
+@media (max-width:640px){.fl-stat{display:none}.fl-strip{padding:14px}}
+
+/* ---- settings card ---- */
+.fl-set{margin-top:14px}
+.fl-setrow{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;color:var(--t2);cursor:pointer}
+.fl-setrow input{margin-top:3px;width:18px;height:18px;accent-color:var(--blue)}
+.fl-setrow b{display:block;color:var(--t1);font-size:14px}
+.fl-setrow small{display:block;margin-top:2px;color:var(--t3);font-size:12px}
+.fl-strip .btn:not(.btn-p){background:var(--bg3)!important;color:var(--t1)!important;border:1px solid var(--b1)!important}
+
+/* real Focus Timer page already has a timer: keep the dock out of its way until a flow session runs */
+
+/* reminders card */
+.rm-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--b2)}
+.rm-row input[type=checkbox]{width:18px;height:18px;accent-color:var(--blue)}
+.rm-t{flex:1;color:var(--t2)}.rm-t b{display:block;color:var(--t1);font-size:14px}.rm-t small{font-size:12px;color:var(--t3)}
+.rm-time{width:120px}
+#rm-set .btn{margin-top:12px}
+
+/* diagnostics */
+.dg-sum{font-size:13px;color:var(--t2);margin-bottom:10px}
+.dg-list{max-height:200px;overflow:auto;margin:0 0 12px;padding:12px;border-radius:12px;background:var(--bg1);border:1px solid var(--b1);color:var(--t2);font:12px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+
+
+/* old floating timer pill on the Shadow page: replaced by the Flow dock */
+#fz-pill{display:none!important}
+/* keep the help dialog title styled (the dock styles moved into flowdock.js) */
+.fl-pop-t{font-weight:700;font-size:15px;color:var(--t1)}
+/* Calendar: do not replay the tile entrance animation on every view switch (looked like a double refresh) */
+#page-calendar .cd,#page-calendar .cw,#page-calendar .cs{animation:none!important}

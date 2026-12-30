@@ -1,0 +1,9 @@
+/* Black theme: pure black, flat, no picture, no glow, no glass. Surfaces are solid dark greys with thin borders. */
+html[data-vibe="black"]{--card-alpha:1!important;--card-blur:0px!important;--sb-alpha:1!important;--sb-blur:0px!important}
+html[data-vibe="black"] body{background:#000!important;background-image:none!important}
+html[data-vibe="black"] body::before,html[data-vibe="black"] body::after{display:none!important}
+html[data-vibe="black"] #sidebar,html[data-vibe="black"] .topbar{background:#000!important;border-color:#1b1b1b!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html[data-vibe="black"] .card,html[data-vibe="black"] .ssec,html[data-vibe="black"] .modal{border-color:#1f1f1f!important;box-shadow:none!important}
+html[data-vibe="black"] .btn-p,html[data-vibe="black"] .tbb.p{background:var(--blue)!important;box-shadow:none!important}
+html[data-vibe="black"] .ni.on{background:#161616!important;box-shadow:none!important}
+html[data-vibe="black"] ::selection{background:rgba(59,130,246,.35)}

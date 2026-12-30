@@ -1,0 +1,22 @@
+SHADOW LOCK — INSTALL AND QUICK START
+
+INSTALL
+1. Extract this ZIP to a folder you plan to keep.
+2. In Chrome or Edge, open chrome://extensions (or edge://extensions).
+3. Turn on Developer mode, choose Load unpacked, and select the extracted folder containing manifest.json.
+4. Shadow opens on first install. Later, open it from the extension icon or press Alt+Shift+O.
+
+YOUR FIRST STUDY LOOP
+1. Dashboard → Plan: add one topic for today and choose a time estimate.
+2. Dashboard → Focus: start a timer for that topic.
+3. Dashboard → Reflect: add a short note about what you learned or what to revisit.
+4. Review Calendar and Analytics when you want to see your sessions over time.
+
+The new profile starts with six sample habits and a two-hour study target. Edit them in Settings to fit your schedule. The target is used by the daily progress and accountability features.
+
+FOCUS LOCK
+Open Blocking, add the sites you want to allow while studying, then choose Lock now. Review the allowlist carefully before turning the lock on.
+
+BACKUPS
+Use Backup & Sync in the sidebar to export a local backup before moving the extension to another browser profile or device.
+See README.md for the full feature guide and update notes.

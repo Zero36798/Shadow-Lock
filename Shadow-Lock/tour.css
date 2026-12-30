@@ -1,0 +1,25 @@
+.tr-mask{position:fixed;inset:0;z-index:2147483000;background:transparent}
+.tr-hole{position:fixed;z-index:2147483001;border-radius:14px;pointer-events:none;box-shadow:0 0 0 9999px rgba(4,7,15,.74),0 0 0 2px rgba(120,170,255,.95),0 0 28px 6px rgba(79,142,247,.45);transition:top .28s ease,left .28s ease,width .28s ease,height .28s ease}
+.tr-hole.none{width:0!important;height:0!important;box-shadow:0 0 0 9999px rgba(4,7,15,.78)}
+.tr-ring{outline:2px solid rgba(120,170,255,.95)!important;outline-offset:2px;border-radius:10px;animation:trpulse 1.4s ease-in-out infinite}
+@keyframes trpulse{50%{outline-color:rgba(120,170,255,.35)}}
+.tr-tip{position:fixed;z-index:2147483002;width:340px;max-width:calc(100vw - 24px);padding:16px 18px 14px;border-radius:16px;background:#101830;color:#eef3ff;border:1px solid rgba(130,170,255,.35);box-shadow:0 18px 50px rgba(0,0,0,.55);font:14px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.tr-tip.center{left:50%!important;top:50%!important;transform:translate(-50%,-50%)}
+.tr-arrow{position:absolute;width:16px;height:16px;background:#101830;border:1px solid rgba(130,170,255,.35);transform:rotate(45deg)}
+.tr-arrow.right{right:-9px;border-left:0;border-bottom:0}
+.tr-arrow.left{left:-9px;border-right:0;border-top:0}
+.tr-arrow.bottom{bottom:-9px;border-left:0;border-top:0}
+.tr-arrow.top{top:-9px;border-right:0;border-bottom:0}
+.tr-step{font-size:11px;letter-spacing:.14em;opacity:.6;margin-bottom:4px}
+.tr-tip h3{margin:0 0 6px;font-size:17px;line-height:1.3}
+.tr-tip p{margin:0 0 14px;opacity:.88}
+.tr-tip .tr-act{display:flex;gap:8px;align-items:center}
+.tr-tip .tr-act .sp{flex:1}
+.tr-btn{font:inherit;font-size:13px;padding:7px 14px;border-radius:10px;cursor:pointer;border:1px solid rgba(130,170,255,.35);background:rgba(255,255,255,.06);color:inherit}
+.tr-btn:hover{background:rgba(255,255,255,.12)}
+.tr-btn.pri{background:linear-gradient(135deg,#4f8ef7,#7c5cdb);border-color:transparent;color:#fff;font-weight:600}
+.tr-btn.ghost{border-color:transparent;opacity:.7;background:none}
+.tr-dots{display:flex;gap:4px;margin-bottom:10px}
+.tr-dots i{height:3px;flex:1;border-radius:2px;background:rgba(255,255,255,.15)}
+.tr-dots i.on{background:#78aaff}
+@media (prefers-reduced-motion:reduce){.tr-hole{transition:none}.tr-ring{animation:none}}

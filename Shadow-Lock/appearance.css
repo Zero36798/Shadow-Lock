@@ -1,0 +1,65 @@
+/* Appearance sliders (Settings → Appearance): make all four actually drive the UI.
+   Before: --sb-alpha and --sb-blur were set but never used anywhere, the sidebar was forced to a fixed
+   gradient, and card blur was capped at 14px. Loaded last on purpose. */
+
+/* Card blur: use the full slider range (the old cap made 15-40px look identical) */
+html{--tb-blur:var(--card-blur,14px)}
+
+/* Sidebar + top bar: their own opacity and blur */
+#sidebar,.topbar{background:rgba(var(--card-rgb),var(--sb-alpha,.55))!important}
+/* Specificity note: workflow.css has an !important rule that blurred the sidebar/top bar with the CARD blur value,
+   so the Sidebar blur slider did nothing and the Card blur slider moved the sidebar. The #sidebar id and :root
+   below make this rule win, and it deliberately ignores data-cb (that flag only describes the card slider). */
+html:root:not(.perf-lite) body[style*="url("] :is(#sidebar,.topbar){
+  -webkit-backdrop-filter:blur(var(--sb-blur,20px)) saturate(125%)!important;
+  backdrop-filter:blur(var(--sb-blur,20px)) saturate(125%)!important}
+
+/* The performance stylesheet disables backdrop-filter globally. Re-enable it
+   for every app card surface with enough specificity to win that reset. */
+html:not([data-cb="0"]) body :is(.card,.qcard,.acard,.ast,.ccard,.hmout,.rcard,.ssec,.nlayout,.command-head,.command-panel,.ap-hero,.asc-hero,.ap-tip,.ap-tier,.ap-ledger,.mg-titles,.lock-hero,.mg-hero,.fz-hero,.fz-tiles>div,.fz-session-card,.fzp-tile,.rv-hero,.rv-hs>div,.rv-fc,.rv-card,.rv-kpis>div,.nx-story,.nx-spark-panel,.nx-task-stats>div,.nx-tbl-wrap,.nx-card,.nx-gcard,.nx-task-card,.nx-col,.an-in,.an-k,.an-c,.cal-main,.cal-side,.cal-stats>div,.cs,.cd,.cw,.ag-in,.ag-wide,.study-journey,.journey-step,.wf-card,.ft-card,.ft-stat,.ft-planbox,.pp-card,.pp-stat,.qt-card,.st-card,.vp-card,.gc-card,.quote-card,.shadow-card,.sp-hero,.sp-plate,.sp-stat,.report-hero,.spp-box,.sm-panel,.vibe-card,.stat-box,.snapshot-stat,.asc-metric,.ap-metrics>div,.ap-level,.asc-level,.mg-next,.mg-eta,.mg-t,.hr,.hero-metric,.streak-stat,.mg4,.mg5,.mg7,.mg8,.timeline-panel,.consistency-panel,.insight-card,.widget-settings-card,.ft-mus,.st-hbox,.ap-contrast-report,.ap-care-report,.nx-task-stats>div,.ag-sum>div):not(#shadow-opacity-specificity-boost){
+  -webkit-backdrop-filter:blur(var(--card-blur,18px)) saturate(125%)!important;
+  backdrop-filter:blur(var(--card-blur,18px)) saturate(125%)!important}
+
+/* Cards: experience.css fills every panel with --ux-panel-fill, a gradient of two OPAQUE colours (!important),
+   so the Card opacity slider changed nothing you could see. Same look, but the alpha now follows the slider. */
+html:root{
+  --ux-panel-fill:linear-gradient(145deg,rgba(var(--card-rgb),var(--card-alpha,.86)),rgba(var(--card-rgb),calc(var(--card-alpha,.86) * .94)));
+  --ux-tile-fill:linear-gradient(150deg,rgba(var(--card-rgb),calc(var(--card-alpha,.86) * .96)),rgba(var(--card-rgb),calc(var(--card-alpha,.86) * .9)))
+}
+
+/* v1.25 surface coverage: many feature pages use their own opaque var(--bg1/bg2)
+   or gradient backgrounds instead of the shared .card class. Make those card
+   fills follow Card opacity too. Keep the original card borders, shadows and
+   status colors, while using the same translucent surface throughout the app. */
+html body :is(
+  .card,.qcard,.acard,.ssec,.nlayout,.command-head,.command-panel,.ap-hero,.asc-hero,.ap-tip,.ap-tier,.ap-ledger,.mg-titles,.lock-hero,.mg-hero,
+  .mg4,.mg5,.mg7,.mg8,.cal-main,.cal-side,.fz-hero,.rv-hero,.rv-fc,.nx-story,.nx-spark-panel,.nx-tbl-wrap,.study-journey,.wf-card,.ft-card,.pp-card,.qt-card,.sm-panel,
+  .st-card,.vp-card,.gc-card,.quote-card,.shadow-card,.rv-card,.ft-planbox,.timeline-panel,.consistency-panel,.insight-card,.widget-settings-card,
+  .sp-hero,.sp-plate,.spp-box,.report-hero,.nx-card,.nx-gcard,.nx-task-card,.nx-col,.an-c,.ft-mus,.st-hbox,.ap-contrast-report,.ap-care-report,.fz-session-card
+):not(#shadow-opacity-specificity-boost){background:var(--ux-panel-fill)!important}
+
+html body :is(
+  .snapshot-stat,.stat-box,.asc-metric,.ap-metrics>div,.ap-level,.asc-level,.mg-next,.mg-eta,.mg-t,.cd,.cw,.hr,.fzp-tile,.fz-tiles>div,
+  .journey-step,.rv-hs>div,.rv-kpis>div,.rv-card,.ft-stat,.pp-stat,.sp-stat,.vibe-card,.bt-stat,.hero-metric,.streak-stat,.cal-stats>div,.cs,
+  .ag-sum>div,.ap-mission-card,.ap-metric,.sp-stat-card,.ft-donut>div,.an-k,.an-in,.nx-task-stats>div
+):not(#shadow-opacity-specificity-boost){background:var(--ux-tile-fill)!important}
+
+/* Calendar's Board and Past days are rendered by the Notion layer at runtime.
+   Give those generated surfaces an explicit final rule as well. */
+html body #page-calendar .nx-wrap :is(.nx-col,.nx-tbl-wrap,.nx-story):not(#shadow-opacity-specificity-boost){
+  background:var(--ux-panel-fill)!important}
+html:not([data-cb="0"]) body #page-calendar .nx-wrap :is(.nx-col,.nx-tbl-wrap,.nx-story):not(#shadow-opacity-specificity-boost){
+  -webkit-backdrop-filter:blur(var(--card-blur,18px)) saturate(125%)!important;
+  backdrop-filter:blur(var(--card-blur,18px)) saturate(125%)!important}
+html body #page-calendar .nx-wrap :is(.nx-card,.nx-task-card,.nx-gcard,.nx-task-stats>div,.nx-tbl th):not(#shadow-opacity-specificity-boost){
+  background:var(--ux-tile-fill)!important}
+html:not([data-cb="0"]) body #page-calendar .nx-wrap :is(.nx-card,.nx-task-card,.nx-gcard,.nx-task-stats>div,.nx-tbl th):not(#shadow-opacity-specificity-boost){
+  -webkit-backdrop-filter:blur(var(--card-blur,18px)) saturate(125%)!important;
+  backdrop-filter:blur(var(--card-blur,18px)) saturate(125%)!important}
+
+/* Surfaces with custom names that do not share the standard card classes. */
+html body :is(.sp-hero,.report-hero,.nx-spark-panel):not(#shadow-opacity-specificity-boost){
+  background:var(--ux-panel-fill)!important}
+html:not([data-cb="0"]) body :is(.sp-hero,.report-hero,.nx-spark-panel):not(#shadow-opacity-specificity-boost){
+  -webkit-backdrop-filter:blur(var(--card-blur,18px)) saturate(125%)!important;
+  backdrop-filter:blur(var(--card-blur,18px)) saturate(125%)!important}

@@ -1,0 +1,93 @@
+/* ===== Focus Timer Pro — command bar, stat tiles, focus mode ===== */
+html body #page-focus .fz-layout{grid-template-columns:minmax(0,1fr)!important;gap:14px!important;align-items:stretch!important}
+html body #page-focus{padding-bottom:90px}
+
+/* --- command bar --- */
+html body #page-focus .fz-hero{display:grid!important;align-items:center!important;grid-template-columns:200px minmax(0,1fr)!important;gap:30px!important;padding:24px 26px!important;border-radius:20px!important;
+  background:radial-gradient(70% 140% at 0% 50%,color-mix(in srgb,var(--blue) 13%,transparent),transparent 65%),radial-gradient(60% 120% at 100% 0%,color-mix(in srgb,var(--purple) 12%,transparent),transparent 60%),var(--bg1)!important;
+  border:1px solid color-mix(in srgb,var(--blue) 26%,var(--b1))!important;box-shadow:0 20px 24px rgba(0,0,0,.26)!important}
+html body #page-focus .fz-hero.run{border-color:color-mix(in srgb,var(--green) 45%,transparent)!important;box-shadow:0 20px 24px rgba(0,0,0,.26)!important}
+html body #page-focus .fz-ringwrap{width:200px!important}
+html body #page-focus .fz-ringwrap circle{stroke-width:7}
+html body #page-focus .fz-center{gap:4px}
+html body #page-focus .fz-clock{font-size:calc(31px*var(--font-scale,1))!important;letter-spacing:-.04em;font-weight:800}
+html body #page-focus .fz-tmeta{font-size:calc(10px*var(--font-scale,1))}
+html body #page-focus .fz-controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 20px!important;align-content:center}
+html body #page-focus .fz-controls>.fz-field:nth-child(1){grid-column:1/-1}
+html body #page-focus .fz-controls>.fz-actions{grid-column:1/-1}
+html body #page-focus .fz-controls>.fz-hint{grid-column:1/-1;margin:0;font-size:calc(10.5px*var(--font-scale,1));opacity:.8}
+html body #page-focus .fz-l{font:700 calc(9px*var(--font-scale,1)) var(--fm)!important;letter-spacing:1.8px!important;color:var(--t3)!important;text-transform:uppercase;margin-bottom:7px;display:block}
+html body #page-focus .fz-subs{display:flex;flex-wrap:wrap;gap:8px}
+html body #page-focus .fz-sub{padding:8px 15px;border-radius:12px}
+html body #page-focus .fz-sub.on{box-shadow:0 0 0 1px var(--c),0 6px 18px color-mix(in srgb,var(--c) 22%,transparent)}
+html body #page-focus .fz-chips{display:flex;flex-wrap:wrap;gap:6px}
+html body #page-focus .fz-chip{padding:8px 13px;border-radius:10px;font-weight:600}
+html body #page-focus .fz-chip.on{background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;border-color:transparent;box-shadow:0 5px 16px var(--sp-glow,rgba(79,142,247,.3))}
+html body #page-focus #fz-top{border-radius:12px;padding:11px 14px}
+html body #page-focus .fz-actions{gap:10px}
+html body #page-focus .fz-btn.primary{flex:1 1 auto;min-width:190px;height:54px;border-radius:16px;font-size:calc(15px*var(--font-scale,1));font-weight:750;letter-spacing:.01em;border:0;color:#fff;
+  background:linear-gradient(135deg,var(--blue),var(--purple));box-shadow:0 12px 24px color-mix(in srgb,var(--blue) 38%,transparent);transition:transform .18s,box-shadow .2s}
+html body #page-focus .fz-btn.primary:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 16px 24px color-mix(in srgb,var(--blue) 48%,transparent)}
+html body #page-focus .fz-btn.primary:active{transform:scale(.98)}
+html body #page-focus .fz-hero.run .fz-btn.primary{background:linear-gradient(135deg,#f59e0b,#ef6a4a);box-shadow:0 12px 24px rgba(239,106,74,.35)}
+html body #page-focus .fz-actions .fz-btn:not(.primary){height:54px;border-radius:14px;padding:0 18px}
+html body #page-focus .fz-actions .fz-btn:disabled{opacity:.4}
+.fzp-focusbtn{position:absolute;top:14px;right:16px;z-index:2;display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:10px;border:1px solid var(--b1);background:color-mix(in srgb,var(--bg0) 55%,transparent);
+  color:var(--t2);font:600 calc(11px*var(--font-scale,1)) var(--fs);cursor:pointer;transition:.2s}
+.fzp-focusbtn:hover{color:var(--t1);border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 16%,transparent)}
+
+/* --- stat tiles --- */
+.fzp-tiles{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:12px}
+.fzp-tile{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-radius:18px;border:1px solid var(--b1);background:linear-gradient(170deg,var(--bg2),var(--bg1));min-width:0;transition:transform .22s,border-color .22s}
+.fzp-tile:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--blue) 40%,transparent)}
+.fzp-tl{display:flex;align-items:center;gap:9px}
+.fzp-tl small{font:700 calc(8.5px*var(--font-scale,1)) var(--fm);letter-spacing:1.6px;color:var(--t3)}
+.fzp-tl .ic{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;font-size:calc(13px*var(--font-scale,1));background:color-mix(in srgb,var(--blue) 16%,transparent);color:var(--blue)}
+.fzp-tl .ic.c-gold{background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--gold)}
+.fzp-tl .ic.c-green{background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green)}
+.fzp-tile b{font:800 calc(27px*var(--font-scale,1)) var(--fm);letter-spacing:-.04em;color:var(--t1);line-height:1.1}
+.fzp-tile b em{font-style:normal;font-size:.5em;color:var(--t2);letter-spacing:0;margin-left:3px}
+.fzp-tile>span{font-size:calc(10.5px*var(--font-scale,1));color:var(--t3)}
+.fzp-tile.big{background:radial-gradient(120% 140% at 0% 0%,rgba(255,255,255,.16),transparent 55%),linear-gradient(135deg,#5b5bf0,#7c5cdb 60%,#9a6cf0);border-color:transparent;box-shadow:0 16px 24px color-mix(in srgb,#5b5bf0 38%,transparent)}
+.fzp-tile.big .fzp-tl small,.fzp-tile.big b{color:#fff}
+.fzp-tile.big .fzp-tl .ic{background:rgba(255,255,255,.2);color:#fff}
+.fzp-goal{margin-top:4px}
+.fzp-goal .bar{height:7px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
+.fzp-goal .bar i{display:block;height:100%;border-radius:inherit;background:#fff;box-shadow:0 0 12px rgba(255,255,255,.6);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.fzp-goal span{display:block;margin-top:6px;font:600 calc(10px*var(--font-scale,1)) var(--fm);color:rgba(255,255,255,.85)}
+
+/* --- side cards become a two-up row --- */
+html body #page-focus .fz-side{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)!important;gap:14px!important;align-items:start}
+html body #page-focus .fz-side>.card{border-radius:18px!important}
+html body #page-focus .fz-two>.card{border-radius:18px!important}
+html body #page-focus .fz-lvl{border-radius:12px}
+
+/* --- focus mode overlay --- */
+.fzp-fs{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;
+  background:radial-gradient(70% 60% at 50% 40%,color-mix(in srgb,var(--blue) 18%,#05060c),#04050a 70%);color:#fff;animation:fzpIn .35s ease}
+.fzp-fs[hidden]{display:none}
+@keyframes fzpIn{from{opacity:0;transform:scale(1.02)}to{opacity:1;transform:none}}
+.fzp-fs .x{position:absolute;top:22px;right:24px;width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;font-size:16px;cursor:pointer;transition:.2s}
+.fzp-fs .x:hover{background:rgba(255,255,255,.14)}
+.fzp-fs-in{display:flex;flex-direction:column;align-items:center;gap:26px;padding:20px;text-align:center}
+.fzp-fs .st{font:700 12px var(--fm);letter-spacing:4px;color:rgba(255,255,255,.55)}
+.fzp-fs[data-run="1"] .st{color:#43d9a3}
+.fzp-fs .ringbox{position:relative;width:min(64vh,82vw,560px);aspect-ratio:1}
+.fzp-fs .ringbox svg{width:100%;height:100%;transform:rotate(-90deg)}
+.fzp-fs .ringbox circle{fill:none;stroke-width:3;stroke-linecap:round}
+.fzp-fs .ringbox .t{stroke:rgba(255,255,255,.08)}
+.fzp-fs .ringbox .f{stroke:var(--blue);transition:stroke-dashoffset .35s linear}
+.fzp-fs[data-run="1"] .ringbox .f{stroke:#43d9a3;}
+.fzp-fs .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.fzp-fs .clk{font:800 clamp(34px,7.2vw,84px) var(--fm);letter-spacing:-.05em;font-variant-numeric:tabular-nums;line-height:1}
+.fzp-fs .sub{max-width:80%;font-size:14px;color:rgba(255,255,255,.55)}
+.fzp-fs .ctl{display:flex;gap:16px;align-items:center}
+.fzp-fs .ctl button{width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;font-size:18px;cursor:pointer;transition:.2s}
+.fzp-fs .ctl button:hover{background:rgba(255,255,255,.16);transform:scale(1.06)}
+.fzp-fs .ctl .go{width:78px;height:78px;font-size:26px;border:0;background:linear-gradient(135deg,var(--blue),var(--purple));box-shadow:0 14px 24px color-mix(in srgb,var(--blue) 50%,transparent)}
+.fzp-fs .hint{font:11px var(--fm);color:rgba(255,255,255,.35);letter-spacing:.5px}
+html.fzp-lock{overflow:hidden}
+
+@media(max-width:1000px){.fzp-tiles{grid-template-columns:1fr 1fr}.fzp-tile.big{grid-column:1/-1}html body #page-focus .fz-side{grid-template-columns:1fr!important}}
+@media(max-width:760px){html body #page-focus .fz-hero{grid-template-columns:1fr!important;gap:18px!important;padding:18px!important}html body #page-focus .fz-ringwrap{margin:0 auto}html body #page-focus .fz-controls{grid-template-columns:1fr}.fzp-focusbtn span{display:none}}
+@media(prefers-reduced-motion:reduce){.fzp-fs{animation:none}}

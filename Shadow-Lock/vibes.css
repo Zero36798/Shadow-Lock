@@ -1,0 +1,245 @@
+/* ==========================================================================
+   Shadow Lock — vibes.css
+   Motion system + refined components + per-vibe atmosphere.
+   Loads after the app styles; everything reads CSS variables set by vibes.js.
+   ========================================================================== */
+
+:root{
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-io:cubic-bezier(.65,0,.35,1);
+  --ease-spring:cubic-bezier(.34,1.45,.5,1);
+  --d1:.14s;--d2:.26s;--d3:.46s;
+}
+
+/* ------------------------------------------------------------------ base */
+html{background:var(--bg0)}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+#app{position:relative;z-index:1}
+::selection{background:color-mix(in srgb,var(--blue) 38%,transparent);color:var(--t1)}
+:focus-visible{outline:2px solid color-mix(in srgb,var(--blue) 70%,transparent);outline-offset:2px;border-radius:var(--r4)}
+
+/* display type: titles pick up the vibe's display font */
+.pg-t,.sth,.pname,.stitle,.lu-num,.mg-greet,h1,h2,h3{font-family:var(--fd)}
+.pg-t{font-size:calc(17px * var(--font-scale,1));font-weight:600;letter-spacing:-.01em}
+.pg-s{opacity:.8}
+
+/* one easing for every interactive surface (keeps each rule's own duration) */
+.btn,.tbb,.chip,.sfb,.ni,.hr,.card,.fi,.fs,.fta,.icb,.preset,.nb,.tbb2,.mg-pill,.vibe-card,.modal,.toast{transition-timing-function:var(--ease-out)}
+
+/* ---------------------------------------------------------- sidebar / nav */
+#sidebar{border-right-color:rgba(var(--wr),.06)}
+.sb-scroll{position:relative}
+.ni{margin:2px 10px;width:calc(100% - 20px);padding:10px 14px;border-radius:var(--r8);position:relative;z-index:1;
+  transition:color var(--d2) var(--ease-out),transform var(--d2) var(--ease-out),background var(--d2) var(--ease-out)}
+.ni:hover{transform:translateX(3px);background:rgba(var(--wr),.045)}
+.ni.on{background:transparent}
+.ni.on::before{display:none}
+.ni-ic{transition:transform var(--d2) var(--ease-spring),opacity var(--d2)}
+.ni:hover .ni-ic{transform:scale(1.14)}
+.ni.on .ni-ic{transform:scale(1.08)}
+.nav-pill{position:absolute;left:10px;right:10px;top:0;height:40px;border-radius:var(--r8);z-index:0;pointer-events:none;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--blue) 20%,transparent),color-mix(in srgb,var(--blue) 7%,transparent));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--blue) 22%,transparent),0 6px 22px -10px var(--glow);
+  transform:translateY(var(--py,0));opacity:0;
+  transition:transform .5s var(--ease-spring),height .35s var(--ease-out),opacity .3s}
+.nav-pill.ready{opacity:1}
+.nav-pill::before{content:'';position:absolute;left:0;top:22%;bottom:22%;width:3px;border-radius:0 3px 3px 0;background:var(--blue);box-shadow:0 0 12px var(--blue)}
+.nl{letter-spacing:.14em;opacity:.7}
+.sb-player{background:linear-gradient(135deg,color-mix(in srgb,var(--blue) 9%,transparent),transparent 70%)}
+.sb-av{box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 40%,transparent),0 6px 18px -6px var(--glow);transition:transform var(--d3) var(--ease-spring)}
+.sb-av:hover{transform:rotate(-6deg) scale(1.08)}
+.sb-xf,.xbar i,.sc-fill{transition:width .9s var(--ease-out)}
+
+/* ----------------------------------------------------------- top bar */
+.topbar{background:linear-gradient(180deg,rgba(var(--card-rgb),.78),rgba(var(--card-rgb),.5))}
+.tb-xp{font-family:var(--fm);font-weight:600;color:var(--blue);padding:4px 10px;border-radius:999px;background:var(--bd);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--blue) 24%,transparent)}
+
+/* ------------------------------------------------------------- cards */
+.card{box-shadow:var(--card-shadow),inset 0 1px 0 rgba(var(--wr),.05);
+  transition:transform var(--d3) var(--ease-out),border-color var(--d2),box-shadow var(--d3) var(--ease-out),background var(--d2)}
+.card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--blue) 26%,transparent);
+  box-shadow:var(--card-shadow),0 18px 24px -22px var(--glow),inset 0 1px 0 rgba(var(--wr),.07)}
+.hr{transition:transform var(--d2) var(--ease-out),border-color var(--d2),background var(--d2),box-shadow var(--d2)}
+.hr:hover{transform:translateX(3px);box-shadow:0 8px 24px -14px var(--glow)}
+.hr:active{transform:scale(.985)}
+.hck{transition:transform .35s var(--ease-spring),background var(--d2),border-color var(--d2)}
+.hr.done .hck{transform:scale(1.12)}
+
+/* ----------------------------------------------------------- buttons */
+.btn-p,.tbb.p,.lu-btn{background:linear-gradient(135deg,var(--blue),color-mix(in srgb,var(--blue) 62%,var(--purple)));border-color:transparent;
+  box-shadow:0 8px 22px -10px var(--glow),inset 0 1px 0 rgba(255,255,255,.22)}
+.btn-p:hover,.tbb.p:hover{background:linear-gradient(135deg,var(--blue),color-mix(in srgb,var(--blue) 62%,var(--purple)));filter:brightness(1.1) saturate(1.08);
+  box-shadow:0 14px 24px -10px var(--glow),inset 0 1px 0 rgba(255,255,255,.28);transform:translateY(-2px)}
+.btn,.tbb{position:relative;overflow:hidden}
+.btn:active,.tbb:active{transform:scale(.95)}
+.btn-s:hover,.tbb:hover,.chip:hover{background:var(--bd)}
+.chip{transition:background var(--d2),border-color var(--d2),color var(--d2),transform var(--d2) var(--ease-spring)}
+.chip:active{transform:scale(.92)}
+.chip.on{box-shadow:0 6px 16px -8px var(--glow)}
+.fi:focus,.fs:focus,.fta:focus{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 22%,transparent)}
+.fi,.fs,.fta{transition:border-color var(--d2),box-shadow var(--d2),background var(--d2)}
+
+/* ripple (injected by js/24-motion.js) */
+.sl-rip{position:absolute;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.35);transform:scale(0);animation:slRip .65s var(--ease-out) forwards}
+@keyframes slRip{to{transform:scale(1);opacity:0}}
+
+/* ------------------------------------------------ toasts, modals, overlay */
+.toast{box-shadow:0 18px 24px -14px rgba(0,0,0,.5);background:rgba(var(--card-rgb),.9);
+  border-color:color-mix(in srgb,var(--blue) 18%,var(--b1));animation:slToastIn .5s var(--ease-spring) both}
+.toast.out{animation:slToastOut .3s var(--ease-io) forwards}
+@keyframes slToastIn{from{opacity:0;transform:translateX(26px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes slToastOut{to{opacity:0;transform:translateX(26px) scale(.96)}}
+.modal{animation:slModal .42s var(--ease-spring) both;box-shadow:0 40px 24px -20px rgba(0,0,0,.65),inset 0 1px 0 rgba(var(--wr),.06)}
+@keyframes slModal{from{opacity:0;transform:translateY(22px) scale(.95)}to{opacity:1;transform:none}}
+#lvlup.show{animation:fi .4s var(--ease-out)}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+
+/* ----------------------------------------------------- page transitions */
+@media (prefers-reduced-motion:no-preference){
+  .page.on{animation:slPage .5s var(--ease-out) both}
+  @keyframes slPage{from{opacity:0;transform:translateY(14px) scale(.995)}to{opacity:1;transform:none}}
+  .page.on .mg>*,.page.on .sg>*,.page.on .qg>*{animation:slRise .6s var(--ease-out) both;animation-delay:calc(var(--i,0) * 55ms)}
+  @keyframes slRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .page.on .mg>*:nth-child(1),.page.on .sg>*:nth-child(1){--i:1}
+  .page.on .mg>*:nth-child(2),.page.on .sg>*:nth-child(2){--i:2}
+  .page.on .mg>*:nth-child(3),.page.on .sg>*:nth-child(3){--i:3}
+  .page.on .mg>*:nth-child(4),.page.on .sg>*:nth-child(4){--i:4}
+  .page.on .mg>*:nth-child(5),.page.on .sg>*:nth-child(5){--i:5}
+  .page.on .mg>*:nth-child(6),.page.on .sg>*:nth-child(6){--i:6}
+  .page.on .mg>*:nth-child(7),.page.on .sg>*:nth-child(7){--i:7}
+  .page.on .mg>*:nth-child(n+8),.page.on .sg>*:nth-child(n+8){--i:8}
+  .page.on #hlist>*,.page.on #qlist>*{animation:slRise .5s var(--ease-out) both;animation-delay:calc(var(--i,0) * 32ms)}
+  .page.on #hlist>*:nth-child(1),.page.on #qlist>*:nth-child(1){--i:1}
+  .page.on #hlist>*:nth-child(2),.page.on #qlist>*:nth-child(2){--i:2}
+  .page.on #hlist>*:nth-child(3),.page.on #qlist>*:nth-child(3){--i:3}
+  .page.on #hlist>*:nth-child(4),.page.on #qlist>*:nth-child(4){--i:4}
+  .page.on #hlist>*:nth-child(5),.page.on #qlist>*:nth-child(5){--i:5}
+  .page.on #hlist>*:nth-child(6),.page.on #qlist>*:nth-child(6){--i:6}
+  .page.on #hlist>*:nth-child(n+7),.page.on #qlist>*:nth-child(n+7){--i:7}
+}
+/* theme switch: whole-screen crossfade (View Transitions API) */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.6s;animation-timing-function:var(--ease-io)}
+
+/* ------------------------------------------------------ settings: vibes */
+.vibe-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:8px}
+.vibe-card{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:9px;padding:10px;text-align:left;cursor:pointer;color:var(--t1);
+  background:rgba(var(--wr),.025);border:1px solid var(--b1);border-radius:var(--r12);font-family:var(--fs);
+  transition:transform var(--d3) var(--ease-spring),border-color var(--d2),box-shadow var(--d3),background var(--d2)}
+.vibe-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--blue) 40%,transparent);box-shadow:0 16px 34px -18px var(--glow)}
+.vibe-card:active{transform:scale(.97)}
+.vibe-card.on{border-color:var(--blue);background:var(--bd);box-shadow:0 0 0 1px var(--blue),0 16px 24px -16px var(--glow)}
+.vibe-card.on::after{content:'';position:absolute;top:8px;right:8px;width:18px;height:18px;border-radius:50%;
+  background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 10.5 3.2 3.2L15 6.8'/%3E%3C/svg%3E") center/12px no-repeat;
+  animation:slPop .4s var(--ease-spring) both}
+@keyframes slPop{from{transform:scale(0)}to{transform:scale(1)}}
+.vibe-prev{position:relative;align-self:stretch;width:100%;height:72px;flex:none;border-radius:var(--r8);overflow:hidden;border:1px solid rgba(255,255,255,.08);background:var(--pv-bg)}
+.vibe-prev i{position:absolute;display:block;border-radius:4px}
+.vibe-prev .vp-side{left:0;top:0;bottom:0;width:22%;background:var(--pv-side);border-right:1px solid rgba(255,255,255,.06)}
+.vibe-prev .vp-l1{left:28%;top:12px;width:34%;height:6px;background:var(--pv-t)}
+.vibe-prev .vp-l2{left:28%;top:24px;width:52%;height:4px;background:var(--pv-t);opacity:.4}
+.vibe-prev .vp-card{left:28%;right:8%;bottom:9px;height:20px;background:var(--pv-card);border:1px solid rgba(255,255,255,.07)}
+.vibe-prev .vp-acc{left:28%;bottom:16px;width:26%;height:6px;background:var(--pv-a);box-shadow:0 0 10px var(--pv-a)}
+.vibe-prev .vp-dot{right:10px;top:10px;width:10px;height:10px;border-radius:50%;background:var(--pv-b)}
+.vibe-name{font-weight:600;font-size:calc(13px * var(--font-scale,1));font-family:var(--fd)}
+.vibe-tag{font-size:calc(11px * var(--font-scale,1));color:var(--t2);margin-top:-6px;line-height:1.35}
+
+/* ================================================================ vibes */
+
+/* --- Aurora: slow drifting light ribbons */
+html[data-vibe="aurora"] body::before{content:'';position:fixed;inset:-25%;z-index:0;pointer-events:none;opacity:.55;
+  background:radial-gradient(ellipse 38% 24% at 22% 28%,color-mix(in srgb,var(--blue) 42%,transparent),transparent 70%),
+             radial-gradient(ellipse 34% 22% at 74% 18%,color-mix(in srgb,var(--purple) 40%,transparent),transparent 70%),
+             radial-gradient(ellipse 40% 22% at 52% 78%,color-mix(in srgb,var(--blue) 30%,transparent),transparent 70%);
+  animation:slAurora 28s var(--ease-io) infinite alternate;will-change:transform}
+@keyframes slAurora{0%{transform:translate3d(-3%,0,0) rotate(-2deg) scale(1)}100%{transform:translate3d(4%,3%,0) rotate(3deg) scale(1.08)}}
+html[data-vibe="aurora"] .card{border-color:rgba(var(--wr),.09);background:rgba(var(--card-rgb),calc(var(--card-alpha) - .1))}
+
+/* --- Sakura: drifting petals */
+html[data-vibe="sakura"] body::before{content:'';position:fixed;top:-320px;left:0;width:calc(100% + 320px);height:calc(100% + 320px);z-index:0;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(circle 4px at 40px 60px,color-mix(in srgb,var(--blue) 70%,transparent),transparent 5px),
+    radial-gradient(circle 3px at 210px 150px,color-mix(in srgb,var(--purple) 60%,transparent),transparent 4px),
+    radial-gradient(circle 5px at 120px 250px,color-mix(in srgb,var(--blue) 50%,transparent),transparent 6px),
+    radial-gradient(circle 3px at 280px 30px,color-mix(in srgb,var(--blue) 55%,transparent),transparent 4px),
+    radial-gradient(circle 4px at 300px 280px,color-mix(in srgb,var(--purple) 55%,transparent),transparent 5px);
+  background-size:320px 320px;animation:slPetals 70s linear infinite;will-change:transform}
+@keyframes slPetals{to{transform:translate3d(-320px,320px,0)}}
+html[data-vibe="sakura"] .btn,html[data-vibe="sakura"] .tbb,html[data-vibe="sakura"] .chip{border-radius:999px}
+html[data-vibe="sakura"] .ni{border-radius:999px}
+html[data-vibe="sakura"] .nav-pill{border-radius:999px}
+
+/* --- Ember: breathing heat from below */
+html[data-vibe="ember"] body::before{content:'';position:fixed;left:-10%;right:-10%;bottom:-30%;height:70%;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 60% 55% at 50% 100%,color-mix(in srgb,var(--blue) 34%,transparent),color-mix(in srgb,var(--purple) 12%,transparent) 55%,transparent 75%);
+  animation:slEmber 7s ease-in-out infinite alternate;will-change:opacity,transform}
+@keyframes slEmber{from{opacity:.55;transform:scale(1)}to{opacity:1;transform:scale(1.08)}}
+html[data-vibe="ember"] .card{border-color:color-mix(in srgb,var(--blue) 10%,var(--b1))}
+
+/* --- Terminal: CRT scanlines, glow type, square corners */
+html[data-vibe="terminal"] body::after{content:'';position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.5;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0,rgba(0,0,0,.35) 1px,transparent 1px,transparent 3px)}
+html[data-vibe="terminal"] body{letter-spacing:.01em}
+html[data-vibe="terminal"] .pg-t,html[data-vibe="terminal"] .sth,html[data-vibe="terminal"] .stitle,html[data-vibe="terminal"] .pname{text-shadow:0 0 14px var(--glow);text-transform:lowercase}
+html[data-vibe="terminal"] .pg-t::after{content:'_';margin-left:2px;color:var(--blue);animation:slBlink 1.05s steps(2,start) infinite}
+@keyframes slBlink{to{visibility:hidden}}
+html[data-vibe="terminal"] .card{border-color:color-mix(in srgb,var(--blue) 22%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--blue) 5%,transparent)}
+html[data-vibe="terminal"] .btn,html[data-vibe="terminal"] .tbb,html[data-vibe="terminal"] .chip{text-transform:lowercase}
+html[data-vibe="terminal"] .btn-p,html[data-vibe="terminal"] .tbb.p{background:var(--blue);box-shadow:0 0 18px -4px var(--glow)}
+html[data-vibe="terminal"] .nav-pill{background:color-mix(in srgb,var(--blue) 12%,transparent);border-radius:0}
+
+/* --- Synthwave: neon horizon grid */
+html[data-vibe="synth"] body::before{content:'';position:fixed;left:-50%;right:-50%;bottom:0;height:46vh;z-index:0;pointer-events:none;opacity:.2;
+  background:linear-gradient(var(--blue) 1px,transparent 1px) 0 0/100% 46px,linear-gradient(90deg,var(--blue) 1px,transparent 1px) 0 0/62px 100%;
+  transform:perspective(420px) rotateX(64deg);transform-origin:50% 100%;
+  -webkit-mask-image:linear-gradient(transparent,#000 85%);mask-image:linear-gradient(transparent,#000 85%)}
+html[data-vibe="synth"] .pg-t,html[data-vibe="synth"] .sth{text-shadow:0 0 18px var(--glow);letter-spacing:.02em}
+html[data-vibe="synth"] .card{border-color:color-mix(in srgb,var(--purple) 24%,transparent)}
+html[data-vibe="synth"] .card:hover{border-color:var(--purple);box-shadow:var(--card-shadow)}
+html[data-vibe="synth"] .btn-p,html[data-vibe="synth"] .tbb.p{background:linear-gradient(135deg,var(--blue),var(--purple))}
+
+/* --- Noir: editorial serif, film grain, hairlines */
+html[data-vibe="noir"] body::after,html[data-vibe="paper"] body::after{content:'';position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+html[data-vibe="paper"] body::after{opacity:.05;mix-blend-mode:multiply}
+html[data-vibe="noir"] .pg-t{font-size:calc(21px * var(--font-scale,1));font-weight:500;letter-spacing:-.02em;font-style:italic}
+html[data-vibe="noir"] .sth,html[data-vibe="noir"] .stitle{font-family:var(--fm)}
+html[data-vibe="noir"] .card{border-color:rgba(255,255,255,.1)}
+html[data-vibe="noir"] .btn-p,html[data-vibe="noir"] .tbb.p{background:var(--blue);box-shadow:none;border-radius:var(--r4)}
+
+/* --- Paper: soft light */
+html[data-vibe="paper"] #sidebar{box-shadow:6px 0 24px rgba(60,44,20,.08)}
+html[data-vibe="paper"] .topbar{box-shadow:0 10px 24px -22px rgba(60,44,20,.4)}
+html[data-vibe="paper"] .card{border-color:rgba(60,44,20,.10);box-shadow:var(--card-shadow)}
+html[data-vibe="paper"] .card:hover{box-shadow:0 18px 24px -20px rgba(60,44,20,.3)}
+html[data-vibe="paper"] .toast,html[data-vibe="paper"] .modal{box-shadow:0 24px 24px -20px rgba(60,44,20,.35)}
+html[data-vibe="paper"] #lvlup{background:rgba(242,237,227,.92)}
+html[data-vibe="paper"] .vibe-prev{border-color:rgba(60,44,20,.12)}
+html[data-vibe="paper"] ::-webkit-scrollbar-thumb{background:rgba(60,44,20,.2)}
+
+/* ------------------------------------------------------- loading screen */
+html #boot{background:var(--bg0)}
+#boot .bt-word{background:linear-gradient(90deg,var(--t1) 0%,color-mix(in srgb,var(--blue) 55%,var(--t1)) 40%,color-mix(in srgb,var(--purple) 55%,var(--t1)) 60%,var(--t1) 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text}
+#boot .bt-stat,#boot .bt-tip{color:var(--t3)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* ------------------------------------------------------ sound settings */
+.sfx-row{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+.sfx-tog{position:relative;flex:none;width:44px;height:26px;border-radius:99px;cursor:pointer;background:rgba(var(--wr),.12);border:1px solid var(--b1);
+  transition:background .35s var(--ease-out),border-color .3s,box-shadow .35s}
+.sfx-tog i{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--t1);box-shadow:0 2px 6px rgba(0,0,0,.35);transition:transform .45s var(--ease-spring),background .3s}
+.sfx-tog.on{background:linear-gradient(135deg,var(--blue),var(--purple));border-color:transparent;box-shadow:0 6px 18px -8px var(--glow)}
+.sfx-tog.on i{transform:translateX(18px);background:#fff}
+.sfx-tog:active i{width:24px}
+.sfx-meta{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.sfx-meta b{font-size:calc(13px * var(--font-scale,1))}
+.sfx-meta span,.sfx-lbl{font-size:calc(11px * var(--font-scale,1));color:var(--t2)}
+.sfx-pct{width:38px;text-align:right;font-family:var(--fm);font-size:calc(11px * var(--font-scale,1));color:var(--t2)}
+#sfx-vol{flex:1;min-width:120px;height:6px;-webkit-appearance:none;appearance:none;border-radius:99px;cursor:pointer;
+  background:linear-gradient(90deg,var(--blue) var(--p,50%),rgba(var(--wr),.12) var(--p,50%))}
+#sfx-vol:disabled{opacity:.4;cursor:default}
+#sfx-vol::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--blue);box-shadow:0 2px 8px var(--glow);transition:transform .25s var(--ease-spring)}
+#sfx-vol::-webkit-slider-thumb:hover{transform:scale(1.2)}
+#sfx-card{margin-top:18px}

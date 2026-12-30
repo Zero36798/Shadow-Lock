@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Site Blocked</title>
+<link rel="stylesheet" href="blocked.css" />
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="breath" id="breath" hidden role="dialog" aria-modal="true" aria-label="Breathing exercise">
+    <div class="breath-orb" id="breath-orb"></div>
+    <div class="breath-text" id="breath-text">Get ready&hellip;</div>
+    <div class="breath-sub" id="breath-sub">The urge usually passes in about 30 seconds.</div>
+    <button class="btn btn-outline" id="breath-close">Close</button>
+  </div>
+  <div class="frame">
+    <div class="eyebrow">SHADOW LOCK <span aria-hidden="true">•</span> DISTRACTION STOPPED</div>
+
+    <div class="mark" aria-hidden="true">
+      <svg width="84" height="84" viewBox="0 0 92 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="1" width="90" height="90" rx="21" fill="url(#bm)"/>
+        <defs><linearGradient id="bm" x1="0" y1="0" x2="92" y2="92" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#05786e"/></linearGradient></defs>
+        <path d="M46 20 72 46 46 72 20 46Z" stroke="white" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M46 33 59 46 46 59 33 46Z" fill="white"/>
+      </svg>
+    </div>
+
+    <div class="hunter" id="hunter" hidden></div>
+    <h1 class="title">Site Blocked</h1>
+    <div class="title-rule"></div>
+
+    <div class="domain-label">
+      <span class="domain-glyph"></span>
+      <span id="site-name">this site</span>
+    </div>
+
+    <figure class="pull-quote">
+      <div class="rule-short"></div>
+      <blockquote>
+        <p id="quote-text">Loading&hellip;</p>
+      </blockquote>
+      <figcaption id="quote-author"></figcaption>
+    </figure>
+
+    <div class="readout">
+      <div class="readout-item">
+        <div class="readout-number" id="stat-count">0</div>
+        <div class="readout-label">Blocked today</div>
+      </div>
+      <div class="readout-divider"></div>
+      <div class="readout-item">
+        <div class="readout-number" id="stat-time">0m</div>
+        <div class="readout-label">Time saved</div>
+      </div>
+    </div>
+
+    <div class="instead" id="instead" hidden></div>
+
+    <div class="actions">
+      <button id="go-back" class="btn btn-solid">Go Back</button>
+      <button id="breathe-btn" class="btn btn-outline">Take a breath</button>
+      <button id="open-settings" class="btn btn-outline">Blocking settings</button>
+    </div>
+    <p class="request-line">Need this one for studying? <a href="#" id="request-access">Request access</a> <span id="retry-wrap" hidden>&middot; <a href="#" id="retry-link">Try again</a></span></p>
+  </div>
+
+  <script src="vibes.js"></script>
+  <script src="theme.js"></script>
+  <script src="quotes.js"></script>
+  <script src="storage.js"></script>
+  <script src="blocked.js"></script>
+<div id="mom-reminder" hidden style="position:fixed;left:50%;bottom:22px;transform:translateX(-50%);max-width:min(560px,92vw);text-align:center;padding:12px 18px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#e6ecf7;font:500 14px system-ui,sans-serif;line-height:1.5"></div>
+<script src="blocked-identity.js"></script>
+</body>
+</html>

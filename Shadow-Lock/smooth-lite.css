@@ -1,0 +1,6 @@
+/* Lightweight defaults for Normal mode: no backdrop blur, no will-change layer hoarding, cheaper off-screen work. */
+html:not(.perf-lite) *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html:not(.perf-lite) .ft-modal,html:not(.perf-lite) .toast,html:not(.perf-lite) .popup,html:not(.perf-lite) .sm-panel{background-color:var(--bg1)}
+html:not(.perf-lite) .content{will-change:auto!important}
+html:not(.perf-lite) .an-c,html:not(.perf-lite) .rv-card,html:not(.perf-lite) .ccard{content-visibility:auto;contain-intrinsic-size:auto 280px}
+html.is-hidden *,html.is-hidden *::before,html.is-hidden *::after{animation-play-state:paused!important}

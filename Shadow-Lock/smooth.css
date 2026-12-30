@@ -1,0 +1,35 @@
+/* Shadow Lock — smooth layer styles (loads last) */
+
+/* ---- loading screen: determinate bar, one long smooth exit, no colour jump ---- */
+html.booting{transition:none!important;background:var(--bg0,#07080d)}
+html #boot{--bp:.1;transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1),visibility 0s .7s;will-change:opacity,transform}
+html #boot.out{opacity:0;transform:scale(1.015);visibility:hidden;pointer-events:none}
+#boot .bt-glow,#boot .bt-ring.r2,#boot .bt-orbit,#boot .bt-emb{will-change:transform,opacity}
+#boot .bt-word{animation:none;background-position:center}
+html #boot .bt-bar i{width:100%;transform-origin:0 50%;transform:scaleX(var(--bp));animation:none;transition:none;background-position:center}
+html #boot.out .bt-bar i{transform:scaleX(1);width:100%}
+html.booting #fz-pill,html.booting #toasts{opacity:0!important;pointer-events:none!important}
+#fz-pill,#toasts{transition:opacity .5s ease}
+html.booting .page.on{animation:none!important}
+
+/* ---- analytics skeleton ---- */
+#page-analytics{position:relative}
+#an-skel{position:absolute;inset:0 0 auto 0;z-index:3;display:grid;gap:14px;padding:2px 0;pointer-events:none;transition:opacity .25s ease}
+#an-skel.gone{opacity:0}
+#an-skel .sk-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+#an-skel .sk-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+#an-skel i{display:block;height:92px;border-radius:18px;border:1px solid var(--b1);
+  background:linear-gradient(100deg,rgba(255,255,255,.03) 20%,rgba(255,255,255,.085) 40%,rgba(255,255,255,.03) 60%) 0 0/220% 100%,rgba(var(--card-rgb),.9);animation:smShimmer 1.2s linear infinite}
+#an-skel .sk-grid i{grid-column:span 6;height:250px}
+#an-skel .sk-grid i.w8{grid-column:span 8}#an-skel .sk-grid i.w4{grid-column:span 4}
+@keyframes smShimmer{from{background-position:120% 0}to{background-position:-120% 0}}
+#an2 canvas{transition:opacity .4s ease}
+#an2{transition:opacity .25s ease}
+#an2.an-refresh{opacity:.6}
+
+/* Scroll keeps the same card effects; avoid changing backdrop filters mid-frame. */
+
+@media(prefers-reduced-motion:reduce){
+  html #boot,html #boot.out{transition:opacity .2s linear,visibility 0s .2s!important;transform:none!important}
+    #an-skel i{animation:none}
+}

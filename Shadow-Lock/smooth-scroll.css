@@ -1,0 +1,69 @@
+/* Shadow Lock — smooth-scroll layer (v5.6.3, loads LAST).
+   Why scrolling felt heavy in Normal mode (measured, not guessed):
+   1. A JS wheel handler moved scrollTop every frame -> main thread busy on every scroll (removed in js/27-turbo.js).
+   2. Every card carried a 34px-blur shadow, every primary button a 22px glow, every Revision card a 14px glow.
+      Big blurred shadows are the most expensive thing the browser paints, and there were 20-40 of them on screen.
+   3. Cards under a stationary cursor kept running hover transitions (transform + box-shadow) while content slid past.
+   This file swaps the heavy shadows for cheap look-alikes and freezes hover while the page is moving.
+   Lite mode is unchanged (it already removes all of this). */
+
+:root{
+  --sh-panel:inset 0 1px 0 rgba(var(--wr,255,255,255),.045),0 3px 10px -3px rgba(0,0,0,.42);
+  --sh-btn:inset 0 1px 0 rgba(255,255,255,.22),0 3px 8px -2px color-mix(in srgb,var(--blue,#4f8ef7) 48%,transparent);
+  --sh-glow:0 4px 12px -4px var(--glow,rgba(79,142,247,.35));
+}
+html[data-vibe="paper"]{--sh-panel:0 2px 8px -3px rgba(60,44,20,.22)}
+
+/* ===== 1. panels: one cheap shadow, no hover glow ===== */
+:is(.card,.qcard,.acard,.ast,.ccard,.hmout,.rcard,.ssec,.nlayout,.command-head,.command-panel,.ap-hero,.asc-hero,
+    .ap-tip,.ap-tier,.ap-ledger,.mg-titles,.lock-hero,.sp-hero,.fz-hero,.rv-hero,.rv-fc,.an-k,.an-c):not(#x),
+:is(.card,.qcard,.acard,.ast,.ccard,.hmout,.rcard,.ssec,.command-head,.command-panel,.ap-hero,.sp-hero,.fz-hero,.rv-hero):not(#x):hover{
+  box-shadow:var(--sh-panel)!important}
+.ap-tier.is-active{box-shadow:0 0 0 1px color-mix(in srgb,var(--blue,#4f8ef7) 30%,transparent),var(--sh-panel)!important}
+
+/* ===== 2. buttons / chips / tiles: small tight glow instead of 20-40px blur ===== */
+.btn-p,.btn.btn-p,.btn.btn-p.btn-f,.btn.btn-p.btn-sm{box-shadow:var(--sh-btn)!important}
+:is(.ft-start,.ft-stat.big,.fz-btn.primary,.fzp-tile.big,.rv-add,.rv-act .ok,.rv-tabs button.on){box-shadow:var(--sh-glow)!important}
+:is(.chip.on,.fz-chip.on,.sfx-tog.on,.vt-pill){box-shadow:0 2px 8px -3px var(--glow,rgba(79,142,247,.35))!important}
+.fz-sub.on,.mg-t.on{box-shadow:0 0 0 1px var(--blue,#4f8ef7)!important}
+.vibe-card.on{box-shadow:0 0 0 1px var(--blue,#4f8ef7)!important}
+.pav.av-el,.pav{box-shadow:0 0 0 2px color-mix(in srgb,var(--blue,#4f8ef7) 55%,transparent)!important}
+.ap-emblem,.ap-rank-pill{box-shadow:0 0 8px -2px color-mix(in srgb,var(--blue,#4f8ef7) 50%,transparent)!important}
+.cd.today.sel{box-shadow:0 0 0 3px color-mix(in srgb,var(--blue,#4f8ef7) 16%,transparent)!important}
+.cd-n{box-shadow:none!important}
+.ct::before{box-shadow:none!important}                 /* little diamond bullet on every card title */
+.xpfill,.xpfill i{box-shadow:none!important}
+
+/* ===== 3. Revision: flat accent bar instead of a glowing one (there can be dozens of cards) ===== */
+#page-revise .rv-card::before{box-shadow:none!important}
+#page-revise .rv-card:hover{box-shadow:none!important}
+#page-revise .rv-fcb .t i{box-shadow:none!important}
+
+/* ===== 4. hover: keep colour change only (shadow / background transitions repaint big areas) ===== */
+.card,.qcard,.acard,.ccard,.rv-card{
+  transition:border-color .18s ease,transform .22s var(--tb-ease,cubic-bezier(.22,1,.36,1))!important}
+
+/* ===== 5. while the page is moving, nothing underneath reacts to the cursor ===== */
+/* .content itself stays interactive (wheel + scrollbar); only what scrolls inside it is frozen, for ~120 ms after the last scroll event. */
+.content.scrolling .page{pointer-events:none}
+
+/* ===== 6. endless decorative loops that repaint all the time ===== */
+.sp-hero::before{animation:none!important}
+body #level-content .ap-level.current{animation:none!important}
+
+/* ===== top bar: never overflow, title never crushed (v5.6.4) ===== */
+.topbar .tl{flex:1 1 0;min-width:0}
+.topbar .tl>div:not(.mob-toggle){min-width:0}
+.topbar .pg-t,.topbar .pg-s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .tr{flex:0 1 auto;min-width:0;gap:8px}
+.topbar .tr>*{flex:none}
+.tb-xp{white-space:nowrap;min-width:max-content}
+@media(max-width:1500px){.topbar .pg-s{display:none}}
+@media(max-width:1440px){#ap-save-status,#st-helpbtn{display:none!important}}
+@media(max-width:1260px){#tb-xp{display:none!important}}
+@media(max-width:1120px){#pf-tb{display:none!important}}
+@media(max-width:960px){#ap-undo-open{display:none!important}}
+@media(max-width:640px){#ap-quick-open,#sm-tb,.topbar .tbb:not(.p){display:none!important}.topbar{padding:0 14px}}
+
+/* ===== small overflow fixes ===== */
+.hf-cats{flex-wrap:wrap}

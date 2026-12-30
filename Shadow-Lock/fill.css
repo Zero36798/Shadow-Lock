@@ -1,0 +1,15 @@
+/* Shadow Lock — gap fixes (v4.6.2)
+   Mismatched two-column rows left blank space. Now:
+   - Focus and Blocking rows stack vertically, so no column is left short.
+*/
+
+#page-focus .fz-two,
+#page-blocking .lk-two{grid-template-columns:minmax(0,1fr)!important;align-items:start!important}
+
+/* Focus top row: the timer card matches the right column and keeps its
+   content centred, so the space reads as deliberate, not empty. */
+#page-focus .fz-layout{align-items:stretch!important}
+#page-focus .fz-layout>.card:first-child{display:flex;flex-direction:column}
+#page-focus .fz-layout>.card:first-child>.cb{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
+
+

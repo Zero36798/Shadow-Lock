@@ -1,0 +1,117 @@
+/* ===== Habits page: today's tally, filter bar, habit rows =====
+   Colour comes from theme tokens only, so every vibe/theme keeps working.
+   Each category has one hue (--hc) used for the row's left edge and icon tile. */
+
+#page-habits [data-cat="health"],#page-habits .chip[data-c="health"]{--hc:var(--green)}
+#page-habits [data-cat="fitness"],#page-habits .chip[data-c="fitness"]{--hc:var(--amber)}
+#page-habits [data-cat="study"],#page-habits .chip[data-c="study"]{--hc:var(--blue)}
+#page-habits [data-cat="mind"],#page-habits .chip[data-c="mind"]{--hc:var(--purple)}
+#page-habits [data-cat="discipline"],#page-habits .chip[data-c="discipline"]{--hc:var(--red)}
+#page-habits [data-cat="other"]{--hc:var(--t2)}
+
+/* ---------- today's tally ---------- */
+.hp-sum{display:grid;grid-template-columns:auto minmax(120px,1fr) auto;align-items:center;gap:8px 28px;
+  margin:0 0 14px;padding:16px 20px;border-radius:16px;border:1px solid var(--b1);
+  background:rgba(var(--card-rgb,18,20,30),.7)}
+.hp-sum[hidden]{display:none}
+.hp-main{display:flex;flex-direction:column;gap:2px;min-width:0}
+.hp-main b{font:700 calc(24px*var(--font-scale,1))/1.1 var(--fs,Inter,sans-serif);color:var(--t1);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.hp-main span{font-size:calc(12px*var(--font-scale,1));color:var(--t2)}
+.hp-seg{display:flex;gap:4px;min-width:0}
+.hp-seg i{flex:1 1 0;min-width:4px;max-width:44px;height:8px;border-radius:4px;background:rgba(var(--wr,255,255,255),.09);transition:background .25s}
+.hp-seg i.on{background:var(--green)}
+.hp-facts{display:flex;gap:26px;margin:0}
+.hp-facts>div{display:flex;flex-direction:column;gap:2px}
+.hp-facts dt{font-size:calc(11.5px*var(--font-scale,1));color:var(--t2)}
+.hp-facts dd{margin:0;font:600 calc(14px*var(--font-scale,1)) var(--fm,monospace);color:var(--t1);font-variant-numeric:tabular-nums}
+.hp-facts>div:first-child dd{color:var(--gold)}
+.hp-sum.all-done{border-color:color-mix(in srgb,var(--green) 40%,var(--b1))}
+.hp-sum.all-done .hp-main b{color:var(--green)}
+
+/* ---------- filters ---------- */
+html body #page-habits #hfbar{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:0 0 14px}
+#hfbar .hf-seg{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:rgba(var(--wr,255,255,255),.04);border:1px solid var(--b1)}
+#hfbar .hf-cats{display:inline-flex;gap:6px;flex-wrap:wrap}
+html body #page-habits #hfbar .hf-seg .chip{border:0;background:transparent;color:var(--t2);padding:6px 15px;font-weight:600;box-shadow:none}
+html body #page-habits #hfbar .hf-seg .chip:hover{color:var(--t1);background:rgba(var(--wr,255,255,255),.05)}
+html body #page-habits #hfbar .hf-seg .chip.on{background:var(--blue);color:var(--on-acc,#fff);box-shadow:none}
+html body #page-habits #hfbar .hf-cats .chip,html body #page-habits #hfbar .hf-arch{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;font-weight:500;color:var(--t2);background:transparent;border-color:var(--b1);box-shadow:none}
+#hfbar .hf-cats .chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--hc,var(--t2))}
+html body #page-habits #hfbar .hf-cats .chip:hover,html body #page-habits #hfbar .hf-arch:hover{color:var(--t1);border-color:color-mix(in srgb,var(--hc,var(--blue)) 50%,var(--b1));background:color-mix(in srgb,var(--hc,var(--blue)) 8%,transparent)}
+html body #page-habits #hfbar .hf-cats .chip.on{color:var(--t1);border-color:var(--hc,var(--blue));background:color-mix(in srgb,var(--hc,var(--blue)) 16%,transparent);box-shadow:none}
+html body #page-habits #hfbar .hf-arch{margin-left:auto}
+html body #page-habits #hfbar .hf-arch.on{color:var(--t1);border-color:var(--t2);background:rgba(var(--wr,255,255,255),.07);box-shadow:none}
+#hfbar .chip:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* ---------- list ---------- */
+html body #page-habits>.card{padding:0!important;background:transparent;border:0;box-shadow:none;}
+html body #page-habits .hl{gap:8px}
+
+html body #page-habits .hr{position:relative;overflow:hidden;gap:12px;padding:12px 14px 12px 16px;border-radius:14px;
+  border:1px solid var(--b1);background:rgba(var(--card-rgb,18,20,30),.62);box-shadow:none;transform:none;
+  transition:border-color .15s,background .15s,opacity .2s}
+html body #page-habits .hr:hover{transform:none;box-shadow:none;border-color:color-mix(in srgb,var(--hc) 38%,var(--b1));
+  background:color-mix(in srgb,var(--hc) 5%,rgba(var(--card-rgb,18,20,30),.7))}
+html body #page-habits .hr:active{transform:none}
+html body #page-habits .hr:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* category edge */
+html body #page-habits .hr::before{content:"";position:absolute;left:0;top:11px;bottom:11px;width:3px;border-radius:0 3px 3px 0;
+  background:var(--hc);opacity:.85;transition:opacity .15s}
+html body #page-habits .hr.done::before{opacity:.35;background:var(--hc)}
+
+html body #page-habits .hr .dh{width:12px;padding:2px 0;color:var(--t3);opacity:.45;transition:opacity .15s}
+html body #page-habits .hr:hover .dh{opacity:1}
+
+/* tick */
+html body #page-habits .hr .hck{width:26px;height:26px;border:2px solid color-mix(in srgb,var(--t2) 55%,transparent);border-radius:50%;background:transparent;
+  box-shadow:none;font-weight:700;color:transparent;transition:background .15s,border-color .15s,transform .15s}
+html body #page-habits .hr:hover .hck{border-color:var(--green)}
+html body #page-habits .hr.done .hck{background:var(--green);border-color:var(--green);color:#04140c;transform:none;box-shadow:none}
+
+/* icon tile */
+html body #page-habits .hr .hic{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;font-size:calc(19px*var(--font-scale,1));
+  background:color-mix(in srgb,var(--hc) 15%,transparent)}
+
+/* text */
+html body #page-habits .hr .hn{font-size:calc(14.5px*var(--font-scale,1));font-weight:600;color:var(--t1);letter-spacing:-.005em}
+html body #page-habits .hr .hdesc{display:flex;align-items:baseline;gap:8px;margin-top:2px;font-size:calc(12px*var(--font-scale,1));color:var(--t2);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #page-habits .hr .hcat{flex:none;font-weight:600;color:var(--hc)}
+html body #page-habits .hr.done .hn{color:var(--t2);font-weight:500;text-decoration:line-through;text-decoration-color:var(--t3)}
+html body #page-habits .hr.done .hic,html body #page-habits .hr.done .hdesc,html body #page-habits .hr.done .hstr{opacity:.6}
+
+/* streak + xp */
+html body #page-habits .hr .hstr{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;
+  background:color-mix(in srgb,var(--amber) 13%,transparent);color:var(--amber);font-weight:600}
+html body #page-habits .hr .hstr i{font-style:normal;font-size:.9em}
+html body #page-habits .hr .hxp{min-width:46px;text-align:center;padding:3px 9px;border-radius:999px;border:0;font-weight:600;
+  background:color-mix(in srgb,var(--gold) 12%,transparent);color:var(--gold)}
+html body #page-habits .hr.done .hxp{background:rgba(var(--wr,255,255,255),.06);color:var(--t2)}
+
+/* actions only on hover / keyboard focus, always on touch */
+html body #page-habits .hr .racts{opacity:0;gap:4px;transition:opacity .15s}
+html body #page-habits .hr:hover .racts,html body #page-habits .hr:focus-within .racts{opacity:1}
+@media(hover:none){html body #page-habits .hr .racts{opacity:1}}
+
+/* empty state */
+#page-habits .empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:44px 16px;text-align:center;border:1px dashed var(--b1);border-radius:16px}
+#page-habits .empty .btn{margin-top:10px}
+
+/* ---------- small screens ---------- */
+@media(max-width:700px){
+  .hp-sum{grid-template-columns:1fr;gap:12px;padding:14px 16px}
+  .hp-facts{gap:22px}
+  html body #page-habits #hfbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  #hfbar::-webkit-scrollbar{display:none}
+  #hfbar .hf-seg,#hfbar .hf-cats,#hfbar .chip{flex:none}
+  #hfbar .hf-cats{flex-wrap:nowrap}
+  html body #page-habits #hfbar .hf-arch{margin-left:0}
+}
+@media(max-width:600px){
+  html body #page-habits .hr{padding:12px 12px 10px 14px}
+  html body #page-habits .hr .hic{width:34px;height:34px}
+  html body #page-habits .hr .hdesc{white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){
+  .hp-seg i,html body #page-habits .hr,html body #page-habits .hr .hck,html body #page-habits .hr .racts{transition:none}
+}

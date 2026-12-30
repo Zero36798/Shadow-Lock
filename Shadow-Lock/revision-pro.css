@@ -1,0 +1,86 @@
+/* ===== Revision — premium look (loads after revision.css) ===== */
+#page-revise{--rv-a:var(--blue)}
+#page-revise .rv-ttl{margin:2px 0 18px;padding-bottom:16px;border-bottom:1px solid var(--b1)}
+#page-revise .rv-eb{display:block;font:600 10.5px var(--fm,monospace);letter-spacing:2.4px;color:var(--rv-a);margin-bottom:6px}
+#page-revise .rv-ttl h2{margin:0;font-size:calc(34px*var(--font-scale,1));font-weight:800;letter-spacing:-.6px;line-height:1.05;text-transform:uppercase}
+#page-revise .rv-ttl h2 em{font-style:normal;background:linear-gradient(100deg,var(--rv-a),color-mix(in srgb,var(--rv-a) 55%,var(--purple,#a78bfa)));-webkit-background-clip:text;background-clip:text;color:transparent}
+#page-revise .rv-ttl p{margin:8px 0 0;font-size:13px;color:var(--t3)}
+
+/* tabs + add */
+#page-revise .rv-tabs{padding:5px;border-radius:999px;background:rgba(var(--wr,255,255,255),.04);border:1px solid var(--b1)}
+#page-revise .rv-tabs button{padding:8px 18px;border-radius:999px;font-size:12.5px;letter-spacing:.2px}
+#page-revise .rv-tabs button.on{background:linear-gradient(135deg,var(--rv-a),color-mix(in srgb,var(--rv-a) 62%,#000));box-shadow:0 6px 18px -6px var(--glow)}
+#page-revise .rv-add{border-radius:999px!important;padding:11px 22px!important}
+
+/* hero */
+#page-revise .rv-hero{grid-template-columns:auto 1fr;gap:20px 26px;padding:26px 28px;border-radius:26px;border:1px solid color-mix(in srgb,var(--rv-a) 22%,var(--b1));
+  background:radial-gradient(90% 160% at 0% 0%,color-mix(in srgb,var(--rv-a) 26%,transparent),transparent 58%),radial-gradient(70% 120% at 100% 100%,color-mix(in srgb,var(--purple,#7c5cdb) 14%,transparent),transparent 60%),var(--bg1);
+  box-shadow:0 24px 24px -34px rgba(0,0,0,.8),inset 0 1px 0 rgba(var(--wr,255,255,255),.05)}
+#page-revise .rv-ring{width:116px;height:116px}
+#page-revise .rv-ring circle{stroke-width:9}
+#page-revise .rv-ring .fg{stroke:var(--rv-a)}
+#page-revise .rv-ring b{font-size:22px}
+#page-revise .rv-hm h3{font-size:calc(26px*var(--font-scale,1));letter-spacing:-.4px}
+#page-revise .rv-hm p{font-size:13.5px}
+#page-revise .rv-hs{gap:12px}
+#page-revise .rv-hs>div{position:relative;padding:14px 16px 13px 18px;border-radius:16px;background:rgba(var(--wr,255,255,255),.035);border:1px solid var(--b1);overflow:hidden}
+#page-revise .rv-hs>div::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--rv-a)}
+#page-revise .rv-hs>div:nth-child(2)::before{background:#34d399}#page-revise .rv-hs>div:nth-child(3)::before{background:#a78bfa}#page-revise .rv-hs>div:nth-child(4)::before{background:#dba94a}
+#page-revise .rv-hs b{font-size:calc(26px*var(--font-scale,1))}
+
+/* forecast */
+#page-revise .rv-fc{border-radius:22px;padding:18px 20px;background:linear-gradient(180deg,rgba(var(--wr,255,255,255),.03),transparent),var(--bg1);border:1px solid var(--b1)}
+#page-revise .rv-fch span{font:700 11px var(--fm,monospace);letter-spacing:1.6px;text-transform:uppercase;color:var(--rv-a)}
+#page-revise .rv-fcb{height:104px;gap:7px}
+#page-revise .rv-fcb i{border-radius:8px 8px 4px 4px;background:color-mix(in srgb,var(--rv-a) 18%,transparent);transition:filter .15s,transform .15s}
+#page-revise .rv-fcb .t i{background:linear-gradient(180deg,color-mix(in srgb,var(--rv-a) 80%,#fff),var(--rv-a));box-shadow:0 0 18px -4px var(--glow)}
+#page-revise .rv-fcb .o i{background:linear-gradient(180deg,#ff9a9a,#e5484d)}
+#page-revise .rv-fcb>div:hover i{transform:translateY(-2px)}
+
+/* filters */
+#page-revise .rv-fil input{border-radius:999px;background-color:rgba(var(--wr,255,255,255),.04)}
+#page-revise .rv-chips button{border-radius:999px}
+
+/* cards */
+#page-revise .rv-list{gap:12px}
+#page-revise .rv-card{border-left-width:1px;border-radius:20px;padding:16px 18px 16px 16px;gap:16px;overflow:hidden;
+  background:linear-gradient(100deg,color-mix(in srgb,var(--c) 9%,transparent),transparent 42%),var(--bg1);border:1px solid color-mix(in srgb,var(--c) 18%,var(--b1))}
+#page-revise .rv-card::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 4px 4px 0;background:var(--c);box-shadow:0 0 14px var(--c)}
+#page-revise .rv-card:hover{border-color:color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 16px 24px -18px color-mix(in srgb,var(--c) 45%,#000)}
+#page-revise .rv-card.u-late{background:linear-gradient(100deg,rgba(239,68,68,.13),transparent 46%),var(--bg1);border-color:rgba(239,68,68,.3)}
+#page-revise .rv-av{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:14px;font:800 19px var(--fs,Inter,sans-serif);color:var(--c);
+  background:color-mix(in srgb,var(--c) 16%,transparent);border:1px solid color-mix(in srgb,var(--c) 38%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+#page-revise .rv-ch{font-size:calc(17px*var(--font-scale,1));letter-spacing:-.15px}
+#page-revise .rv-mt,#page-revise .rv-ex{padding:3px 10px}
+#page-revise .rv-msw{display:flex;align-items:center;gap:10px;margin-top:10px}
+#page-revise .rv-msw .rv-ms{margin:0;flex:1;height:5px;max-width:220px}
+#page-revise .rv-msw small{font:600 10px var(--fm,monospace);letter-spacing:.5px;color:var(--t3);white-space:nowrap}
+#page-revise .rv-act button{border-radius:12px;padding:10px 16px}
+#page-revise .rv-act .ok{background:linear-gradient(135deg,#1fbf7c,#128a58)!important}
+#page-revise .rv-rate button{border-radius:12px}
+#page-revise .rv-dots{border-top:1px dashed var(--b1)}
+#page-revise .rv-dh b{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--t2)}
+#page-revise .rv-empty{border-radius:24px;padding:56px 20px;border:1px dashed color-mix(in srgb,var(--rv-a) 30%,var(--b1));background:radial-gradient(60% 90% at 50% 0%,color-mix(in srgb,var(--rv-a) 11%,transparent),transparent),var(--bg1)}
+#page-revise .rv-empty .ic{font-size:38px;filter:drop-shadow(0 8px 18px var(--glow))}
+@media(max-width:800px){#page-revise .rv-ttl h2{font-size:26px}#page-revise .rv-hero{padding:18px}#page-revise .rv-av{display:none}#page-revise .rv-hs{grid-template-columns:1fr 1fr}}
+
+/* ===== to-do style check-off (v5.6.3) ===== */
+#page-revise .rv-chk{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid color-mix(in srgb,var(--c,var(--rv-a)) 65%,transparent);background:transparent;
+  display:grid;place-items:center;color:transparent;cursor:pointer;padding:0;transition:background-color .15s,border-color .15s,color .15s,transform .12s}
+#page-revise .rv-chk svg{width:17px;height:17px}
+#page-revise .rv-chk:hover{border-color:#34d399;color:rgba(52,211,153,.6);background:rgba(52,211,153,.08)}
+#page-revise .rv-chk:active{transform:scale(.9)}
+#page-revise .rv-chk.on{background:#16a56a;border-color:#16a56a;color:#fff}
+#page-revise .rv-chk.on:hover{background:#12905a;border-color:#12905a;color:#fff}
+#page-revise .rv-chk:focus-visible{outline:2px solid #34d399;outline-offset:2px}
+/* finished card reads as ticked off: chapter name struck through, accents dimmed */
+#page-revise .rv-card.fin .rv-ch{text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:color-mix(in srgb,var(--t3) 80%,transparent)}
+#page-revise .rv-card.fin .rv-act button{background:rgba(var(--wr,255,255,255),.06)!important}
+/* smart cards: quick buttons on top, optional 1-5 rating underneath */
+#page-revise .rv-actw{display:flex;flex-direction:column;gap:9px;align-items:flex-start}
+#page-revise .rv-actw .rv-rate{flex-direction:column}
+#page-revise .rv-actw .rv-rate small{opacity:.85}
+#page-revise .rv-actw .rv-rate button{width:46px;padding:5px 0}
+#page-revise .rv-rm .ok{background:#16a56a!important;color:#fff}
+#page-revise .rv-rm .ok:hover{filter:brightness(1.12)}
+@media(max-width:800px){#page-revise .rv-actw{width:100%}#page-revise .rv-chk{width:36px;height:36px}}

@@ -1,0 +1,30 @@
+/* ===== Lite mode — switches off the effects that cost the most to paint ===== */
+html.perf-lite *,html.perf-lite *::before,html.perf-lite *::after{
+  animation:none!important;transition:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  filter:none!important;text-shadow:none!important;scroll-behavior:auto!important}
+html.perf-lite *,html.perf-lite *::before,html.perf-lite *::after{box-shadow:none!important}
+/* Lite mode keeps card appearance sliders usable; appearance.css restores blur on app card surfaces. */
+html.perf-lite .aurora,html.perf-lite .aurora span,html.perf-lite .breath-orb{display:none!important}
+html.perf-lite body::before,html.perf-lite body::after{display:none!important}
+html.perf-lite .an-c,html.perf-lite .an-k,html.perf-lite .rv-card,html.perf-lite .ccard{content-visibility:auto;contain-intrinsic-size:auto 280px}
+html.perf-lite .an-k canvas{display:none}                      /* decorative sparklines */
+html.perf-lite .sm-pill{background:var(--bg1)!important}
+
+/* the switch itself (top bar + Settings) */
+.pf-tb{flex:none;height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--b1);background:rgba(var(--wr,255,255,255),.04);color:var(--t2);font:600 11.5px var(--fs,Inter,sans-serif);cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-right:4px}
+.pf-tb:hover{border-color:var(--ba);color:var(--t1)}
+.pf-tb.lite{color:#34d399;border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.09)}
+.pf-seg{display:inline-flex;padding:4px;border-radius:999px;background:rgba(var(--wr,255,255,255),.04);border:1px solid var(--b1);gap:3px}
+.pf-seg button{border:0;background:transparent;color:var(--t2);padding:9px 20px;border-radius:999px;font:600 12.5px var(--fs,Inter,sans-serif);cursor:pointer}
+.pf-seg button.on{background:var(--blue);color:var(--on-acc,#fff)}
+.pf-card .pf-d{font-size:12.5px;color:var(--t3);margin:12px 0 0;line-height:1.55}
+.pf-card .pf-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 18px;margin:12px 0 0;padding:0;list-style:none;font-size:12px;color:var(--t2)}
+.pf-card .pf-l li::before{content:"✕";color:#34d399;margin-right:8px;font-size:10px}
+@media(max-width:700px){.pf-tb span{display:none}}
+
+/* extra savings in Lite */
+html.perf-lite *{will-change:auto!important}
+html.perf-lite .tbb,html.perf-lite .btn{overflow:visible}
+html.perf-lite canvas{image-rendering:auto}
+html.perf-lite .ft-modal,html.perf-lite .toast,html.perf-lite .popup,html.perf-lite .sm-panel{background-color:var(--bg1)}

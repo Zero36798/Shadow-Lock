@@ -1,0 +1,24 @@
+/* Shadow Lock — clean & smooth layer (v5.5). Loads last; only refinements, no layout changes. */
+::selection{background:color-mix(in srgb,var(--blue,#4f8ef7) 40%,transparent)}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+/* slim, quiet scrollbars */
+*{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.16) transparent}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:99px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.26);background-clip:padding-box;border:2px solid transparent}
+::-webkit-scrollbar-track{background:transparent}
+/* consistent, gentle interaction feedback */
+button:not(:disabled):active,.btn:not(:disabled):active{transform:scale(.97)}
+button:disabled,.btn:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--blue,#4f8ef7);outline-offset:2px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:0}
+/* quieter toggle-lock card row */
+.nac-row{background:transparent;border-color:var(--b2,rgba(255,255,255,.05))}
+/* modals fade rather than pop hard */
+.moverlay,.rv-modal{transition:opacity .2s ease}
+.moverlay>*{animation:clnPop .26s cubic-bezier(.22,1,.36,1)}
+@keyframes clnPop{from{opacity:0;transform:translateY(10px) scale(.985)}}
+/* no layout jump when the scrollbar appears */
+html{scrollbar-gutter:stable}
+img,svg{max-width:100%}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
