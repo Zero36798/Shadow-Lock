@@ -124,6 +124,17 @@
       if (e.target.closest('[data-nx-new]')) { openTask(null); return; }
       var ex = e.target.closest('[data-nx-export]'); if (ex) { exportCSV(pageId); return; }
     });
+    // Handle Past days date activation in the shell's capture phase. This keeps
+    // nested date buttons and their containing rows clickable even when another
+    // delegated listener stops the bubble-phase event.
+    el.addEventListener('click', function (e) {
+      if (s.pageId !== 'page-calendar' || s.tab !== 'days') return;
+      var day = e.target && e.target.closest ? e.target.closest('[data-nx-open]') : null;
+      if (!day || !el.contains(day)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      peek(day.getAttribute('data-nx-open'));
+    }, true);
     el.addEventListener('input', function (e) { var q = e.target.closest('[data-nx-q]'); if (q) { s.st.q = q.value; renderBody(pageId, true); } });
     el.addEventListener('change', function (e) { var f = e.target.closest('[data-nx-f]'); if (f) { s.st[f.getAttribute('data-nx-f')] = f.value; render(pageId); } });
     return s;

@@ -1,5 +1,5 @@
 /* Shadow Lock — Calendar v2.
-   Replaces renderCal/calNav/calToday/setCV/calDayClick from js/01-inline.js. All handlers are attached here
+   Replaces renderCal/calNav/calToday/setCV/calDayClick from src/scripts/app/legacy/01-inline.js. All handlers are attached here
    (no data-on-click), so nothing depends on the CSP-event resolver.
    - Month view: fixed 6 weeks (no height jump), progress bar + study chip per day, today/selected states.
    - Week view: seven day cards.   Day view: full agenda.
@@ -257,7 +257,11 @@
         var a = c.getAttribute('data-cal');
         if (e.detail > 0 && c.blur) c.blur();
         if (a === 'prev') go(-1); else if (a === 'next') go(1); else if (a === 'today') goToday();
-        else if (a.indexOf('view:') === 0) setView(a.slice(5));
+        else if (a.indexOf('view:') === 0) {
+          setView(a.slice(5));
+          /* "Open full day" sits below the grid on narrow windows: bring the opened date into view */
+          if (c.classList.contains('ag-open')) { var head = $('cal-title'); if (head) head.scrollIntoView({ block: 'center' }); }
+        }
         return;
       }
       var cell = e.target.closest('.cd[data-k],.cw[data-k]');

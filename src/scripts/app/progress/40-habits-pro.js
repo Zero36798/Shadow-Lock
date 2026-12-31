@@ -1,5 +1,5 @@
 /* Habits page — today's tally strip above the filters, and the active filter survives re-renders.
-   Rows themselves are rendered by renderH() in js/08-shadow-professional-v6-runtime.js; this only adds the tally
+   Rows themselves are rendered by renderH() in src/scripts/app/legacy/08-shadow-professional-v6-runtime.js; this only adds the tally
    and remembers which filter chip is selected (renderH() with no argument used to fall back to "All"
    while the chip still looked selected). */
 (function(){'use strict';

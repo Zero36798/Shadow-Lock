@@ -1,0 +1,69 @@
+/* Settings restyle: visual only. Colours follow the active theme. */
+.ss-modal .ss-dialog{--sg:var(--blue,#4f8cff);--sg2:var(--purple,#8b5cf6);
+  border:1px solid color-mix(in srgb,var(--sg) 38%,transparent);border-radius:24px;
+  box-shadow:0 30px 90px rgba(0,0,0,.55),0 0 60px color-mix(in srgb,var(--sg) 18%,transparent)}
+.ss-dialog .ss-nav{background-image:linear-gradient(165deg,color-mix(in srgb,var(--sg) 16%,transparent),transparent 42%,color-mix(in srgb,var(--sg2) 10%,transparent))}
+.ss-dialog .ss-navtitle{font-size:28px;letter-spacing:-.02em}
+.ss-dialog .ss-search input{border-radius:999px}
+.ss-dialog .ss-item{border-radius:14px;transition:background-color .18s,box-shadow .18s}
+.ss-dialog .ss-item:hover{background:color-mix(in srgb,var(--sg) 10%,transparent)}
+.ss-dialog .ss-item .ss-ic{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:10px;background:color-mix(in srgb,var(--sg) 14%,transparent);color:var(--sg)}
+.ss-dialog .ss-item.on,.ss-dialog .ss-item.cat-on{background:linear-gradient(90deg,color-mix(in srgb,var(--sg) 24%,transparent),color-mix(in srgb,var(--sg2) 8%,transparent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sg) 32%,transparent)}
+.ss-dialog .ss-item.on .ss-ic,.ss-dialog .ss-item.cat-on .ss-ic{background:linear-gradient(135deg,var(--sg),var(--sg2));color:#fff;box-shadow:0 4px 14px color-mix(in srgb,var(--sg) 45%,transparent)}
+.ss-dialog .ss-head{padding-bottom:16px;margin-bottom:18px;border-bottom:2px solid transparent;border-image:linear-gradient(90deg,var(--sg),var(--sg2),transparent) 1}
+.ss-dialog .ss-titlerow{font-size:32px;letter-spacing:-.025em}
+.ss-dialog .ss-pane .card{border-radius:20px;border:1px solid color-mix(in srgb,var(--sg) 20%,transparent);background-image:linear-gradient(180deg,color-mix(in srgb,var(--sg) 7%,transparent),transparent 130px)}
+.ss-dialog .ss-sic{background:linear-gradient(135deg,var(--sg),var(--sg2));color:#fff;border-radius:13px}
+.ss-dialog .ss-row{border-radius:12px;transition:background-color .18s}
+.ss-dialog .ss-row:hover{background-color:color-mix(in srgb,var(--sg) 7%,transparent)}
+.ss-dialog input[type=range],.ss-dialog input[type=checkbox]{accent-color:var(--sg)}
+.ss-dialog .ss-close{border-radius:12px}
+.ss-dialog :is(button,input,select):focus-visible{outline:2px solid var(--sg);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.ss-dialog *{transition:none!important}}
+
+/* ---- Bold layout: full window, art header, tile menu, large cards ---- */
+.ss-modal .ss-dialog{width:min(1400px,96vw)!important;max-width:96vw!important;height:94vh!important;max-height:94vh!important}
+@media (min-width:860px){
+  .ss-dialog .ss-nav{width:300px;min-width:300px;border-right:1px solid color-mix(in srgb,var(--sg) 30%,transparent)}
+  .ss-dialog .ss-wrap{grid-template-columns:300px minmax(0,1fr)!important}
+  .ss-dialog .ss-head{min-height:210px}
+}
+.ss-dialog .ss-navtitle{font-size:34px;font-weight:900;background:linear-gradient(100deg,#fff 20%,var(--sg),var(--sg2));-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-vibe=paper] .ss-dialog .ss-navtitle{background-image:linear-gradient(100deg,var(--sg),var(--sg2))}
+.ss-dialog .ss-item[data-cat]{padding-block:12px;margin-block:5px;font-weight:700;border:1px solid color-mix(in srgb,var(--sg) 14%,transparent);background-color:color-mix(in srgb,var(--sg) 5%,transparent)}
+.ss-dialog .ss-item[data-cat] .ss-ic{width:40px;height:40px;border-radius:13px}
+.ss-dialog .ss-item.cat-on{background:linear-gradient(110deg,var(--sg),var(--sg2));color:#fff;border-color:transparent;box-shadow:0 10px 28px color-mix(in srgb,var(--sg) 45%,transparent)}
+.ss-dialog .ss-item.cat-on .ss-ic{background:rgba(255,255,255,.22);box-shadow:none}
+/* art header: always dark, so its text stays white in every theme */
+.ss-dialog .ss-head{display:flex;flex-direction:column;justify-content:flex-end;padding:28px 32px;border:0;border-image:none;border-radius:22px;margin-bottom:22px;
+  background:linear-gradient(90deg,rgba(6,8,20,.88),rgba(6,8,20,.25)),linear-gradient(135deg,color-mix(in srgb,var(--sg) 55%,transparent),color-mix(in srgb,var(--sg2) 45%,transparent)),url(../../../assets/default-banner.webp) center/cover;
+  box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.ss-dialog .ss-head :is(h2,p,.ss-crumb,.ss-crumb span){color:#fff}
+.ss-dialog .ss-titlerow h2{font-size:clamp(34px,5vw,58px);font-weight:900;letter-spacing:-.04em;line-height:1.05;margin:4px 0}
+.ss-dialog .ss-pane .card{padding:24px;border-radius:24px;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.ss-dialog .ss-body .btn{border-radius:999px;font-weight:700}
+.ss-dialog .ss-body :is(.fi,select){border-radius:14px;min-height:46px}
+.ss-dialog .ss-body input[type=range]{height:8px}
+.ss-dialog .vibe-grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))!important;gap:16px}
+.ss-dialog .vibe-card{border-radius:20px;padding:12px;transition:transform .18s,box-shadow .18s}
+.ss-dialog .vibe-card:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(0,0,0,.4)}
+.ss-dialog .vibe-card:is(.on,.active,[aria-pressed=true],[aria-checked=true]){box-shadow:0 0 0 2px var(--sg),0 0 34px color-mix(in srgb,var(--sg) 55%,transparent)}
+.ss-dialog .vibe-prev{min-height:120px;border-radius:13px}
+
+/* ---- Profile card ---- */
+.ss-dialog:has(.ss-item.on[data-cat=profile]) .ss-head{display:none}
+.ss-dialog .pc{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:22px;margin:0 0 22px;border-radius:28px;overflow:hidden;border:1px solid color-mix(in srgb,var(--sg) 40%,transparent);background:color-mix(in srgb,var(--sg) 8%,transparent);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.ss-dialog .pc button{border:0;cursor:pointer;background:linear-gradient(135deg,var(--sg),var(--sg2)) center/cover;color:#fff}
+.ss-dialog .pc button span{background:rgba(0,0,0,.65);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;transition:opacity .18s}
+.ss-dialog .pc button:is(:hover,:focus-visible) span{opacity:1}
+.ss-dialog .pc-banner{grid-column:1/-1;height:230px;display:flex;align-items:flex-start;justify-content:flex-start;padding:16px}
+.ss-dialog .pc-av{width:150px;height:150px;margin:-75px 0 0 28px;border-radius:50%;box-shadow:0 0 0 6px var(--bg1,#111522),0 0 40px var(--sg);position:relative;background-size:cover!important}
+.ss-dialog .pc-who{padding:14px 20px 0 0;min-width:0}
+.ss-dialog .pc-name{font-size:36px;font-weight:900;letter-spacing:-.03em;overflow-wrap:anywhere}
+.ss-dialog .pc-sub{opacity:.75;margin-top:2px}
+.ss-dialog .pc-bar{grid-column:1/-1;height:10px;margin:22px 28px 0;border-radius:9px;background:color-mix(in srgb,var(--sg) 18%,transparent);overflow:hidden}
+.ss-dialog .pc-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sg),var(--sg2))}
+.ss-dialog .pc-stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;padding:18px 28px 24px}
+.ss-dialog .pc-stats div{padding:14px;border-radius:16px;background:color-mix(in srgb,var(--sg) 11%,transparent)}
+.ss-dialog .pc-stats b{display:block;font-size:26px}
+.ss-dialog .pc-stats span{font-size:12px;opacity:.7}

@@ -1,0 +1,16 @@
+# Local development and editor files
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+*.swp
+.vscode/
+.idea/
+
+# Local test and packaging output
+coverage/
+dist/
+build/
+*.crx
+*.pem

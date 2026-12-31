@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script defer src="js/48-diag.js"></script>
-<script src="js/00-perf-early.js"></script>
-<script src="vibes.js"></script>
-<script src="sfx.js"></script>
-<link rel="stylesheet" href="boot.css"/>
-<link rel="stylesheet" href="vibes.css"/>
-<script src="js/00-boot.js"></script>
+<script defer src="src/scripts/app/settings/48-diag.js"></script>
+<script src="src/scripts/app/boot/00-perf-early.js"></script>
+<script src="src/scripts/shared/vibes.js"></script>
+<script src="src/scripts/shared/sfx.js"></script>
+<link rel="stylesheet" href="src/styles/performance/boot.css"/>
+<link rel="stylesheet" href="src/styles/themes/vibes.css"/>
+<script src="src/scripts/app/boot/00-boot.js"></script>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Shadow Lock</title>
-<script defer src="js/00-csp-events.js"></script>
-<script defer src="js/00-subjects.js"></script>
-<script defer src="js/00-inline.js"></script>
+<script defer src="src/scripts/app/boot/00-csp-events.js"></script>
+<script defer src="src/scripts/app/boot/00-subjects.js"></script>
+<script defer src="src/scripts/app/boot/00-inline.js"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden}
@@ -1463,10 +1463,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   </div>
 </div>
 
-<script defer src="js/01-inline.js"></script>
-<script defer src="js/02-inline.js"></script>
-<script defer src="js/03-inline.js"></script>
-<script defer src="js/04-inline.js"></script>
+<script defer src="src/scripts/app/legacy/01-inline.js"></script>
+<script defer src="src/scripts/app/legacy/02-inline.js"></script>
+<script defer src="src/scripts/app/legacy/03-inline.js"></script>
+<script defer src="src/scripts/app/legacy/04-inline.js"></script>
 <style id="ascension-smooth-polish">
 /* SHADOW: ASCENSION PROTOCOL — interaction and motion polish */
 @property --blue{syntax:"<color>";inherits:true;initial-value:var(--blue)}
@@ -1525,7 +1525,7 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible,input:focus-v
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important;view-transition-name:none!important}
 }
 </style>
-<script defer src="js/05-ascension-smooth-runtime.js"></script>
+<script defer src="src/scripts/app/legacy/05-ascension-smooth-runtime.js"></script>
 <style id="ap-system-care-styles">
 .ap-care-section{grid-column:1/-1;min-width:0}
 .ap-care-intro{font-size:calc(11px * var(--font-scale, 1));line-height:1.65;color:var(--t2);max-width:780px;margin:3px 0 13px}
@@ -1544,21 +1544,21 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible,input:focus-v
 @media(max-width:900px){.ap-care-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.ap-care-kpi{padding:10px}.ap-care-kpi b{font-size:calc(16px * var(--font-scale, 1))}.ap-care-actions{display:grid;grid-template-columns:1fr}.ap-care-actions .btn{width:100%}}
 </style>
-<script defer src="js/06-ap-system-care-runtime.js"></script>
-<script defer src="js/07-ap-safe-save-lifecycle.js"></script>
-<script defer src="js/08-shadow-professional-v6-runtime.js"></script>
+<script defer src="src/scripts/app/legacy/06-ap-system-care-runtime.js"></script>
+<script defer src="src/scripts/app/legacy/07-ap-safe-save-lifecycle.js"></script>
+<script defer src="src/scripts/app/legacy/08-shadow-professional-v6-runtime.js"></script>
 
-<script defer src="js/09-shadow-professional-v7-mission-management.js"></script>
+<script defer src="src/scripts/app/legacy/09-shadow-professional-v7-mission-management.js"></script>
 
 
 
-<script defer src="js/10-shadow-precision-v8.js"></script>
+<script defer src="src/scripts/app/legacy/10-shadow-precision-v8.js"></script>
 
-<script defer src="js/11-shadow-v9-merge.js"></script>
-<script defer src="js/12-shadow-v10-polish.js"></script>
-<script defer src="js/13-shadow-v11.js"></script>
-<script defer src="js/14-shadow-v12.js"></script>
-<link rel="stylesheet" href="lock.css"/>
+<script defer src="src/scripts/app/legacy/11-shadow-v9-merge.js"></script>
+<script defer src="src/scripts/app/legacy/12-shadow-v10-polish.js"></script>
+<script defer src="src/scripts/app/legacy/13-shadow-v11.js"></script>
+<script defer src="src/scripts/app/legacy/14-shadow-v12.js"></script>
+<link rel="stylesheet" href="src/styles/pages/lock.css"/>
 <style id="focus-lock-style">
 /* ===== Focus Lock v3 — one look for the Focus page, the pill, the popup and the website stopwatch ===== */
 #page-focus .fz-layout{display:grid;gap:16px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);margin-bottom:16px;align-items:start}
@@ -1770,86 +1770,88 @@ body[style*="url("] :is(.command-head,.ap-hero,.asc-hero) {
 }
 </style>
 
-<script defer src="storage.js"></script>
-<script defer src="config.js"></script>
-<script defer src="driveSync.js"></script>
-<script defer src="js/15-shadow-lock-bridge.js"></script>
-<script defer src="js/16-lock-core.js"></script>
-<script defer src="js/17-shadow-sync.js"></script>
-<script defer src="js/18-shadow-game.js"></script>
-<script defer src="js/20-polish.js"></script>
-<script defer src="js/99-scope-bridge.js"></script>
-<script defer src="js/22-analytics.js"></script>
-<script defer src="js/19-settings-layout.js"></script>
-<link rel="stylesheet" href="polish.css"/>
-<link rel="stylesheet" href="perf.css"/>
-<link rel="stylesheet" href="analytics2.css"/>
-<script defer src="js/21-perf.js"></script>
-<link rel="stylesheet" href="smooth.css"/>
-<script defer src="js/23-smooth.js"></script>
-<script defer src="js/24-vibes-ui.js"></script>
-<script defer src="js/25-motion.js"></script>
-<script defer src="js/26-sfx-ui.js"></script>
-<link rel="stylesheet" href="turbo.css"/>
-<script defer src="js/27-turbo.js"></script>
-<link rel="stylesheet" href="calendar.css"/>
-<script defer src="js/28-calendar.js"></script>
-<link rel="stylesheet" href="ultra.css"/>
-<script defer src="js/29-ultra.js"></script>
-<link rel="stylesheet" href="student.css"/>
-<script defer src="js/30-student.js"></script>
-<link rel="stylesheet" href="fill.css"/>
-<link rel="stylesheet" href="pages-pro.css"/>
-<script defer src="js/31-pages-pro.js"></script>
-<link rel="stylesheet" href="focus-pro.css"/>
-<script defer src="js/32-focus-pro.js"></script>
-<link rel="stylesheet" href="focus-tracker.css"/>
-<script defer src="js/33-focus-tracker.js"></script>
-<link rel="stylesheet" href="revision.css"/>
-<script defer src="js/34-revision.js"></script>
-<link rel="stylesheet" href="music.css"/>
-<link rel="stylesheet" href="clean.css"/>
-<link rel="stylesheet" href="revision-pro.css"/>
-<link rel="stylesheet" href="quotes.css"/>
-<link rel="stylesheet" href="settings-pro.css"/>
-<link rel="stylesheet" href="habits-pro.css"/>
-<link rel="stylesheet" href="lite.css"/>
-<link rel="stylesheet" href="smooth-lite.css"/>
-<link rel="stylesheet" href="smooth-scroll.css"/>
-<link rel="stylesheet" href="notion.css"/>
-<link rel="stylesheet" href="experience.css"/>
-<script defer src="js/35-music.js"></script>
-<script defer src="js/37-perf.js"></script>
-<script defer src="js/38-quotes.js"></script>
-<script defer src="js/39-settings-pro.js"></script>
-<script defer src="js/40-habits-pro.js"></script>
-<script defer src="js/41-fixes.js"></script>
-<script defer src="js/42-notion.js"></script>
-<link rel="stylesheet" href="workflow.css"/>
-<script defer src="js/43-workflow.js"></script>
-<script defer src="js/44-gcal.js"></script>
-<link rel="stylesheet" href="flow.css"/>
-<script defer src="flowdock.js"></script>
-<script defer src="js/45-flow.js"></script>
-<link rel="stylesheet" href="prep.css"/>
-<link rel="stylesheet" href="appearance.css"/>
-<script defer src="js/46-prep.js"></script>
-<script defer src="js/47-remind.js"></script>
-<script defer src="js/53-notion.js"></script>
-<script defer src="js/54-settings-shell.js"></script>
-<link rel="stylesheet" href="categories.css"/>
-<link rel="stylesheet" href="pomodoro.css"/>
-<script defer src="js/49-categories.js"></script>
-<link rel="stylesheet" href="guide.css"/>
-<script defer src="js/50-guide.js"></script>
-<link rel="stylesheet" href="tour.css"/>
-<link rel="stylesheet" href="glass-fix.css"/>
-<link rel="stylesheet" href="reminders.css"/>
-<link rel="stylesheet" href="notion-backup.css"/>
-<link rel="stylesheet" href="settings-shell.css"/>
-<link rel="stylesheet" href="black-theme.css"/>
-<script defer src="tourkit.js"></script>
-<script defer src="js/51-tour.js"></script>
+<script defer src="src/scripts/shared/storage.js"></script>
+<script defer src="src/scripts/shared/config.js"></script>
+<script defer src="src/scripts/background/driveSync.js"></script>
+<script defer src="src/scripts/app/integrations/15-shadow-lock-bridge.js"></script>
+<script defer src="src/scripts/app/focus/16-lock-core.js"></script>
+<script defer src="src/scripts/app/integrations/17-shadow-sync.js"></script>
+<script defer src="src/scripts/app/progress/18-shadow-game.js"></script>
+<script defer src="src/scripts/app/ui/20-polish.js"></script>
+<script defer src="src/scripts/app/boot/99-scope-bridge.js"></script>
+<script defer src="src/scripts/app/progress/22-analytics.js"></script>
+<script defer src="src/scripts/app/settings/19-settings-layout.js"></script>
+<link rel="stylesheet" href="src/styles/layout/polish.css"/>
+<link rel="stylesheet" href="src/styles/performance/perf.css"/>
+<link rel="stylesheet" href="src/styles/layout/analytics2.css"/>
+<script defer src="src/scripts/app/performance/21-perf.js"></script>
+<link rel="stylesheet" href="src/styles/performance/smooth.css"/>
+<script defer src="src/scripts/app/ui/23-smooth.js"></script>
+<script defer src="src/scripts/app/settings/24-vibes-ui.js"></script>
+<script defer src="src/scripts/app/ui/25-motion.js"></script>
+<script defer src="src/scripts/app/settings/26-sfx-ui.js"></script>
+<link rel="stylesheet" href="src/styles/performance/turbo.css"/>
+<script defer src="src/scripts/app/performance/27-turbo.js"></script>
+<link rel="stylesheet" href="src/styles/features/calendar.css"/>
+<script defer src="src/scripts/app/study/28-calendar.js"></script>
+<link rel="stylesheet" href="src/styles/performance/ultra.css"/>
+<script defer src="src/scripts/app/performance/29-ultra.js"></script>
+<link rel="stylesheet" href="src/styles/features/student.css"/>
+<script defer src="src/scripts/app/study/30-student.js"></script>
+<link rel="stylesheet" href="src/styles/layout/fill.css"/>
+<link rel="stylesheet" href="src/styles/layout/pages-pro.css"/>
+<script defer src="src/scripts/app/ui/31-pages-pro.js"></script>
+<link rel="stylesheet" href="src/styles/features/focus-pro.css"/>
+<script defer src="src/scripts/app/focus/32-focus-pro.js"></script>
+<link rel="stylesheet" href="src/styles/features/focus-tracker.css"/>
+<script defer src="src/scripts/app/focus/33-focus-tracker.js"></script>
+<link rel="stylesheet" href="src/styles/features/revision.css"/>
+<script defer src="src/scripts/app/study/34-revision.js"></script>
+<link rel="stylesheet" href="src/styles/features/music.css"/>
+<link rel="stylesheet" href="src/styles/layout/clean.css"/>
+<link rel="stylesheet" href="src/styles/features/revision-pro.css"/>
+<link rel="stylesheet" href="src/styles/features/quotes.css"/>
+<link rel="stylesheet" href="src/styles/layout/settings-pro.css"/>
+<link rel="stylesheet" href="src/styles/features/habits-pro.css"/>
+<link rel="stylesheet" href="src/styles/performance/lite.css"/>
+<link rel="stylesheet" href="src/styles/performance/smooth-lite.css"/>
+<link rel="stylesheet" href="src/styles/performance/smooth-scroll.css"/>
+<link rel="stylesheet" href="src/styles/features/notion.css"/>
+<link rel="stylesheet" href="src/styles/layout/experience.css"/>
+<script defer src="src/scripts/app/focus/35-music.js"></script>
+<script defer src="src/scripts/app/performance/37-perf.js"></script>
+<script defer src="src/scripts/app/ui/38-quotes.js"></script>
+<script defer src="src/scripts/app/settings/39-settings-pro.js"></script>
+<script defer src="src/scripts/app/progress/40-habits-pro.js"></script>
+<script defer src="src/scripts/app/performance/41-fixes.js"></script>
+<script defer src="src/scripts/app/integrations/42-notion.js"></script>
+<link rel="stylesheet" href="src/styles/layout/workflow.css"/>
+<script defer src="src/scripts/app/ui/43-workflow.js"></script>
+<script defer src="src/scripts/app/integrations/44-gcal.js"></script>
+<link rel="stylesheet" href="src/styles/features/flow.css"/>
+<script defer src="src/scripts/content/flowdock.js"></script>
+<script defer src="src/scripts/app/focus/45-flow.js"></script>
+<link rel="stylesheet" href="src/styles/features/prep.css"/>
+<link rel="stylesheet" href="src/styles/themes/appearance.css"/>
+<script defer src="src/scripts/app/study/46-prep.js"></script>
+<script defer src="src/scripts/app/integrations/47-remind.js"></script>
+<script defer src="src/scripts/app/integrations/53-notion.js"></script>
+<script defer src="src/scripts/app/settings/54-settings-shell.js"></script>
+<link rel="stylesheet" href="src/styles/features/categories.css"/>
+<link rel="stylesheet" href="src/styles/features/pomodoro.css"/>
+<script defer src="src/scripts/app/study/49-categories.js"></script>
+<link rel="stylesheet" href="src/styles/features/guide.css"/>
+<script defer src="src/scripts/app/ui/50-guide.js"></script>
+<link rel="stylesheet" href="src/styles/features/tour.css"/>
+<link rel="stylesheet" href="src/styles/themes/glass-fix.css"/>
+<link rel="stylesheet" href="src/styles/features/reminders.css"/>
+<link rel="stylesheet" href="src/styles/features/notion-backup.css"/>
+<link rel="stylesheet" href="src/styles/layout/settings-shell.css"/>
+<link rel="stylesheet" href="src/styles/layout/settings-glow.css"/>
+<link rel="stylesheet" href="src/styles/themes/black-theme.css"/>
+<script defer src="src/scripts/shared/tourkit.js"></script>
+<script defer src="src/scripts/app/ui/51-tour.js"></script>
 
+<script src="src/scripts/app/settings/55-profile-card.js"></script>
 </body>
 </html>

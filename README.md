@@ -1,53 +1,231 @@
-# Shadow Lock (v1.32)
+<div align="center">
 
-One app, one design, one set of data: **Shadow System** (habits, missions, XP, levels, study log) with
-**Focus Lock** (a real website blocker + study timer) built into it. A web page can't block other sites;
-the extension can, and Shadow is its only screen.
+<img src="icons/icon128.png" width="96" alt="Shadow Lock icon" />
 
-## Install
-1. Unzip somewhere permanent. `chrome://extensions` → **Developer mode** → **Load unpacked** → pick this folder.
-2. Shadow opens on first install. Reopen it from the toolbar popup (diamond icon) or **Alt+Shift+O**.
-3. Go to **Blocking**, add the sites you still need, press **Lock now**.
+# Shadow Lock: Ascension Protocol
 
-## Quick start: one useful study loop
-1. On the Dashboard, choose **Plan** and add one topic with a realistic time estimate.
-2. Choose **Focus** and start a timer for that topic. A shorter session is a valid start.
-3. Choose **Reflect** and write one note about what you understood or want to revisit.
-4. Check Calendar or Analytics when you want to see how your sessions add up. Adjust the sample habits and daily target in Settings to fit your own schedule.
+### Plan it. Lock in. See what you really did.
 
-The first-run profile starts with six editable habits and a two-hour study target. Adjust the target in Settings to fit your schedule; the accountability system uses the goal you choose.
+A study planner, focus timer and website blocker in one browser extension.
 
-## What's one thing now
-- **One timer.** The Focus Timer page, the floating stopwatch on every website and the toolbar popup are the same
-  clock (Alt+Shift+S works in any tab). Every saved session lands in the Study Log with subject, topic and XP.
-- **One set of subjects and one daily goal.** Your Shadow subjects and study target also drive the popup,
-  the on-page stopwatch and its progress ring.
-- **One look.** Popup, on-page widget and blocked screen wear your Shadow accent colour and show your level.
-- **One backup.** Backup & Sync (sidebar footer) holds everything: Shadow profile, study history, allowlist.
-  Optional Google Drive auto-sync carries the same file between devices.
+![Version](https://img.shields.io/badge/version-1.32-ef476f?style=flat-square)
+![Manifest V3](https://img.shields.io/badge/Manifest-V3-4285F4?style=flat-square)
+![No build step](https://img.shields.io/badge/build_step-none-2ea44f?style=flat-square)
 
-## The blocker is part of the game
-| Event | Effect |
+[How it works](#-a-study-day-with-shadow-lock) · [Features](#-features) · [Screenshots](#-screenshots) · [Install](#-install) · [Privacy](#-privacy-and-permissions) · [Status](#-project-status) · [Version history](#️-version-history)
+
+<img src="docs/images/dashboard.png" alt="Shadow Lock dashboard with demonstration data" width="100%" />
+
+</div>
+
+## 💡 The idea
+
+Studying often means juggling a planner, a timer, a blocker and a tracker. Shadow Lock puts them in one place, so the plan you write is the thing you time, and the time you spend is what you review.
+
+**Plan → Focus → Reflect**
+
+## 🔁 A study day with Shadow Lock
+
+| Step | What you do |
 |---|---|
-| Focus session finished **while Lock Mode is on** | **+50% XP** |
-| A blocked site you walk away from | +2 XP (max 10 XP/day) |
-| Turning Lock Mode off (typed phrase + 10 s hold) | No XP change (v1.12) |
-| Letting a new site in while locked (after the 10-min wait) | No XP change (v1.12) |
-Achievements: **Held the Line**, **Iron Will** (50 blocks), **Locked In**, **Deep Work** (60+ min locked session).
-Shadow can only turn the lock *on*; the unlock friction is unchanged.
+| **1. Plan** | Set habits, missions and study plans |
+| **2. Lock** | Allow only the sites you need |
+| **3. Focus** | Time each session by subject |
+| **4. Track** | Check the study log, calendar and analytics |
+| **5. Revise** | Review chapters when they come due |
+| **6. Reward** | Spend earned XP on rewards you define |
 
-## What was cut (it duplicated Shadow)
-Focus Lock's separate Settings app, **Study Reports** (Analytics, Calendar and Study Log cover it), and the
-**Subjects** screen (subjects are managed in Shadow). Old links such as `#reports` redirect to Analytics.
+## 🔒 A lock that makes you think twice
 
-## Moving your old Shadow data
-Open the old standalone HTML → **Export**, then in Shadow Lock press **Import old** (sidebar footer).
+Most blockers can be switched off on impulse. Shadow Lock adds deliberate friction:
 
-## Notes
-- Extension pages forbid inline scripts and `onclick=`, so Shadow's handlers run through `js/00-csp-events.js`
-  (no `eval`). In the HTML use `data-on-click="…"` instead of `onclick="…"`.
-- Google Drive setup: see `config.js`. Removing the extension removes the block; the friction targets impulses.
+- Turning Lock Mode off asks for a typed phrase and a 10-second hold, and costs XP.
+- Adding a new allowed site while locked takes a 10-minute wait.
+- Finishing a focus session with Lock Mode on earns bonus XP.
 
+If you prefer no friction, **No anti-cheat** mode removes the phrase, the waits and the XP penalties.
+
+| Blocked page | Turning the lock off |
+|---|---|
+| ![Site blocked page](docs/images/blocked-page.jpg) | ![Confirmation before turning Lock Mode off](docs/images/unlock-confirm.jpg) |
+
+## ✨ Features
+
+### Focus and distraction control
+- Website blocking through Lock Mode, with an allowlist for sites required during work.
+- A shared timer available from the main app, toolbar popup and floating website widget.
+- Focus, Stopwatch, Short Break, Long Break and Free Timer modes.
+- Configurable Pomodoro lengths, saved presets and optional automatic cycling.
+- Study sessions linked to plans and saved in the Study Log.
+- XP bonuses for eligible focus sessions completed while Lock Mode is active.
+
+### Study planning and exam preparation
+- Study plans with subject, topic, due date, estimated minutes, priority, status and notes.
+- Calendar and board views for organising plans.
+- Syllabus progress tracking by subject.
+- Mock-test logging and score trends.
+- A mistake notebook with a review queue.
+- Weekly review summaries and daily planning support.
+
+### Revision and memory tracking
+- Create a revision queue for subjects and chapters.
+- Choose built-in revision methods or configure custom review intervals.
+- Review chapters by due status and record recall quality.
+- Bring overdue material back into the active review queue.
+
+### Habits and progression
+- Custom daily habits and study goals.
+- Daily and weekly missions, custom quests and achievements.
+- XP, levels, rank milestones and progress tracking.
+- Shared categories for organising habits, missions and study activity.
+- Optional reminders and configurable accountability settings.
+
+### Calendar and analytics
+- Review sessions and activity by date.
+- Explore study time, subjects, habits and consistency.
+- Search, filter, sort and export supported records.
+- Review selected-day activity, habit check-ins, sessions and notes.
+
+### Personalisation
+- Themes, accent colours, wallpapers and profile visuals.
+- Adjustable interface scale, card opacity and blur.
+- Performance settings and reduced-motion support.
+- Command palette and keyboard shortcuts.
+
+### Backup and integrations
+- Local backup export and import.
+- Import support for data from the older standalone Shadow app.
+- Optional Google Drive backup and sync.
+- Optional Notion backups.
+- Optional Google Calendar integration for sending study plans and viewing upcoming events.
+
+## 📸 Screenshots
+
+Values shown are demonstration data.
+
+| Focus timer | Analytics |
+|---|---|
+| ![Focus timer](docs/images/focus-timer.png) | ![Analytics](docs/images/analytics.png) |
+| **Website blocking** | **Habits and missions** |
+| ![Website blocking](docs/images/website-blocking.png) | ![Habits](docs/images/habits.png) |
+| **Calendar and Study Log** | |
+| ![Calendar](docs/images/calendar-study-log.png) | |
+
+### Quests, progress and revision
+
+| Quest Board | Hunter progression |
+|---|---|
+| ![Quest Board with custom tasks](docs/images/quest-board.jpg) | ![Levels and ranks](docs/images/levels.jpg) |
+| **Achievements** | **Memory Forge revision** |
+| ![Achievements](docs/images/achievements.jpg) | ![Revision queue](docs/images/revision.jpg) |
+| **Reward vault** | |
+| ![Rewards bought with XP](docs/images/rewards.jpg) | |
+
+## 🚀 Install
+
+No build step is needed.
+
+1. Download this repository (**Code → Download ZIP**) and extract it, or clone it.
+2. Open `chrome://extensions` or `edge://extensions`.
+3. Turn on **Developer mode**.
+4. Click **Load unpacked** and choose the folder that contains `manifest.json`.
+5. Open Shadow Lock from the toolbar.
+
+Keep the folder in a permanent location.
+
+> **Updating from an older copy?** Export a backup first. Replace the files in the same folder, then click reload on the extensions page.
+
+## 🌱 Your first session
+
+1. On the Dashboard, add a study plan with a topic and time estimate.
+2. Open **Focus** and start a timer.
+3. In **Blocking**, review the allowed sites, then turn on Lock Mode.
+4. Save the session to the Study Log.
+5. Write a short reflection and check Analytics later.
+
+## ⌨️ Keyboard shortcuts
+
+| Shortcut | Action |
+|---|---|
+| `Alt+Shift+O` | Open Shadow Lock |
+| `Alt+Shift+S` | Start or pause the focus timer |
+| `Ctrl+Shift+F` | Start or pause Flow |
+| `Ctrl/Cmd+K` | Command palette |
+| `Ctrl+,` | Settings |
+| `Z` | Zen mode |
+| `?` | Shortcut help |
+
+## 🔌 Optional integrations
+
+Everything core works without these.
+
+- **Google Calendar and Drive:** need your own Google OAuth setup. Set the client IDs in [`src/scripts/shared/config.js`](src/scripts/shared/config.js) and `manifest.json`. Google sign-in is hidden by default; enable it under **Settings → Flow & interface**.
+- **Notion:** connect an integration and a shared page under **Settings → Backup & sync**.
+
+## 🔐 Privacy and permissions
+
+Your data is kept in the browser's extension storage. Data leaves it through the integrations you choose to set up.
+
+| Permission | Used for |
+|---|---|
+| All websites, `tabs`, `webNavigation` | Website blocking and the floating timer |
+| `storage`, `unlimitedStorage` | Your study data and settings |
+| `alarms`, `notifications` | Timers and reminders |
+| `identity` | Optional Google sign-in |
+
+Never post tokens, backups or private study records in an issue.
+
+## 🛠️ Troubleshooting
+
+| Problem | Try this |
+|---|---|
+| Extension won't load | Select the folder that directly contains `manifest.json` |
+| Floating timer missing | Check its setting, then reload the tab |
+| Site not blocked | Confirm Lock Mode is on and the site isn't allowed |
+| Integration fails | Check OAuth details, then run **Settings → Diagnostics** |
+
+## 🧭 Project status
+
+This is a personal project that is still being improved.
+
+- Lock Mode is a focus aid, not a security tool. You can turn it off or remove the extension.
+- XP and ranks are for motivation. They don't measure how well you've learned something.
+- Google and Notion features need your own setup.
+- `tests/check.py` only checks that referenced files exist and scripts parse. It doesn't test features, so try changes in the browser.
+
+Found a bug? Open an issue with the steps to repeat it.
+
+## 📁 Project structure
+
+```
+├── manifest.json        Extension configuration
+├── shadow.html          Main app
+├── popup.html           Toolbar popup
+├── blocked.html         Blocked-site screen
+├── src/
+│   ├── scripts/         app, background, content, pages, shared
+│   └── styles/          features, layout, pages, performance, themes
+├── assets/  icons/      Artwork and icons
+├── presets/             Ready-made setups
+├── tests/               Repository checks
+└── docs/                Screenshots and notes
+```
+
+## 🤝 Contributing
+
+See [CONTRIBUTING.md](.github/CONTRIBUTING.md). The full [version history](#️-version-history) is at the end of this page.
+
+## 📄 License
+
+No license file is included yet, so reuse and redistribution rights are not granted by default.
+
+## ✅ Checks
+
+Run `python3 tests/check.py` to confirm referenced files exist and scripts parse (needs Python 3 and Node.js).
+
+## 🕰️ Version history
+
+The original development log, kept as written. File paths in older entries refer to the earlier folder layout.
 
 ## Earlier history
 Versions 3.8 – 5.6 of the standalone predecessor were folded into v1.0 below. Their per-version notes were duplicated and stale, so they were removed.

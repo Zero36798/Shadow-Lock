@@ -1,5 +1,5 @@
 /* Settings upgrade — sticky toolbar: jump chips, Save + unsaved indicator, Reset appearance.
-   Cards are never moved or recreated (js/19-settings-layout.js owns the layout); this only adds a bar,
+   Cards are never moved or recreated (src/scripts/app/settings/19-settings-layout.js owns the layout); this only adds a bar,
    toggles a hide class while searching, and scrolls to cards. */
 (function(){'use strict';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>Array.from(r.querySelectorAll(s));

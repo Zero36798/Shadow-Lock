@@ -490,7 +490,7 @@
         String(err.message || err).includes("no-client-id")
           ? "No Google client ID in manifest.json (oauth2.client_id) \u2014 see README.md."
           : String(err.message || err).includes("no-web-client-id")
-          ? "This browser can\u2019t use Chrome sign-in. Set GOOGLE_WEB_CLIENT_ID in config.js (see README.md)."
+          ? "This browser can\u2019t use Chrome sign-in. Set GOOGLE_WEB_CLIENT_ID in src/scripts/shared/config.js (see README.md)."
           : "Couldn't connect. Check that the OAuth client's Item ID matches this extension's ID and that you are a test user (see README.md), then try again."
       );
     }

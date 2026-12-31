@@ -23,7 +23,7 @@
     ]
   },
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "src/scripts/background/background.js"
   },
   "content_scripts": [
     {
@@ -32,12 +32,12 @@
         "https://*/*"
       ],
       "js": [
-        "storage.js",
-        "fx.js",
-        "vibes.js",
-        "sfx.js",
-        "content.js",
-        "flowdock.js"
+        "src/scripts/shared/storage.js",
+        "src/scripts/shared/fx.js",
+        "src/scripts/shared/vibes.js",
+        "src/scripts/shared/sfx.js",
+        "src/scripts/content/content.js",
+        "src/scripts/content/flowdock.js"
       ],
       "run_at": "document_idle",
       "all_frames": false

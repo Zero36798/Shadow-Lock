@@ -27,7 +27,7 @@
     var oa = manifestAuth();
     if (!oa.client_id) throw new Error('No oauth2.client_id in manifest.json.');
     if (!(oa.scopes || []).includes(SCOPE)) throw new Error('manifest.json oauth2.scopes is missing ' + SCOPE + '.');
-    try { return await getTok(true); } catch (e) { if (/no-web-client-id/.test(String(e && e.message))) throw new Error('This browser can\u2019t use the Chrome sign-in. Add a Web-application client ID as GOOGLE_WEB_CLIENT_ID in config.js (see the setup steps).'); throw e; }
+    try { return await getTok(true); } catch (e) { if (/no-web-client-id/.test(String(e && e.message))) throw new Error('This browser can\u2019t use the Chrome sign-in. Add a Web-application client ID as GOOGLE_WEB_CLIENT_ID in src/scripts/shared/config.js (see the setup steps).'); throw e; }
   }
   async function ensureToken() { return (await token()) || signIn(); }
   async function api(path, opt, retried) {
@@ -103,7 +103,7 @@
       '<li><b>OAuth consent screen</b> → External → add yourself under <b>Test users</b>. Leave it in Testing mode.</li>' +
       '<li><b>Credentials → Create credentials → OAuth client ID → Chrome Extension</b>. Set <b>Item ID</b> to this extension\u2019s ID:<br><code class="gc-code" id="gc-redirect">' + esc(extId) + '</code> <button type="button" class="btn btn-s btn-sm" data-gc="copy">Copy</button></li>' +
       '<li>Put the Client ID in <b>manifest.json</b> under <code>oauth2.client_id</code>, then reload the extension.' + (id ? '<br>Current: <code class="gc-code">' + esc(id) + '</code>' : '') + '</li>' +
-      '<li><b>Edge, Brave or another non-Chrome browser?</b> Also create an OAuth client ID of type <b>Web application</b> with Authorized redirect URI:<br><code class="gc-code">' + esc(GoogleAuth.redirectUrl()) + '</code><br>and paste its ID into <code>GOOGLE_WEB_CLIENT_ID</code> in <b>config.js</b>, then reload the extension.</li>' +
+      '<li><b>Edge, Brave or another non-Chrome browser?</b> Also create an OAuth client ID of type <b>Web application</b> with Authorized redirect URI:<br><code class="gc-code">' + esc(GoogleAuth.redirectUrl()) + '</code><br>and paste its ID into <code>GOOGLE_WEB_CLIENT_ID</code> in <b>src/scripts/shared/config.js</b>, then reload the extension.</li>' +
       '</ol><p class="gc-mut">While in Testing mode Google shows an \u201cunverified app\u201d notice. That is normal for a personal project. The Item ID must match the ID shown above; an unpacked extension\u2019s ID changes if its folder changes unless manifest.json has a fixed <code>key</code>.</p></details>';
     if (c.getAttribute('data-sig') !== h && !(document.activeElement && document.activeElement.id === 'gc-id')) { c.innerHTML = h; c.setAttribute('data-sig', h); }
   }
@@ -119,7 +119,7 @@
       var b = e.target.closest('[data-gc]'); if (!b) return; var a = b.getAttribute('data-gc');
       if (a === 'send') run(sendPlans); else if (a === 'bring') run(bringIn);
       else if (a === 'out') run(async function () { await GoogleAuth.signOut(); await del(['gcalToken', 'gcalClientId']); say('Signed out of Google Calendar.', 'ok'); });
-      else if (a === 'copy') { try { navigator.clipboard.writeText(chrome.runtime.id); say('Extension ID copied.', 'ok'); } catch (er) { say('Select and copy the ID manually.', 'warn'); } }
+      else if (a === 'copy') { Promise.resolve().then(() => navigator.clipboard.writeText(chrome.runtime.id)).then(() => say('Extension ID copied.', 'ok')).catch(() => say('Select and copy the ID manually.', 'warn')); }
     });
     paint();
   }

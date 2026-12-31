@@ -33,7 +33,7 @@
         list.textContent = a.length ? a.map(fmt).join('\n') : 'Nothing to report. If something breaks, come back here and press Copy report.'; });
     }
     var cp = h('button', 'btn', 'Copy report'); cp.type = 'button';
-    cp.addEventListener('click', function () { all(function (a) { var t = sum.textContent + '\n' + navigator.userAgent + '\n\n' + (a.length ? a.map(fmt).join('\n') : 'No errors'); try { navigator.clipboard.writeText(t); cp.textContent = 'Copied'; setTimeout(function () { cp.textContent = 'Copy report'; }, 1500); } catch (e) { cp.textContent = 'Select and copy manually'; } }); });
+    cp.addEventListener('click', function () { all(function (a) { var t = sum.textContent + '\n' + navigator.userAgent + '\n\n' + (a.length ? a.map(fmt).join('\n') : 'No errors'); Promise.resolve().then(() => navigator.clipboard.writeText(t)).then(() => { cp.textContent = 'Copied'; setTimeout(function () { cp.textContent = 'Copy report'; }, 1500); }).catch(() => { cp.textContent = 'Select and copy manually'; }); }); });
     var cl = h('button', 'btn', 'Clear'); cl.type = 'button';
     cl.addEventListener('click', function () { buf = []; last = ''; try { var o = {}; o[KEY] = []; o[BG] = []; chrome.storage.local.set(o, paint); } catch (e) { paint(); } });
     var hc = h('button', 'btn', 'Run health check'); hc.type = 'button';

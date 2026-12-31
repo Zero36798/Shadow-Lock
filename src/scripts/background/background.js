@@ -1,4 +1,4 @@
-importScripts("storage.js", "config.js", "driveSync.js", "reminders-core.js", "notionSync.js");
+importScripts("../shared/storage.js", "../shared/config.js", "driveSync.js", "reminders-core.js", "notionSync.js");
 
 // Record background errors so they can be read in Settings → Diagnostics.
 function logBgError(kind, msg) {
@@ -140,7 +140,7 @@ async function checkReminders() {
       if (!c || !c.on || fired[k] === today || hm < (c.time || "99:99")) continue;
       const msg = rules[k]();
       fired[k] = today; changed = true;               // mark even when nothing to say, so we do not re-check all day
-      if (msg) chrome.notifications.create("shadow-" + k, { type: "basic", iconUrl: "icons/icon128.png", title: msg[0], message: msg[1], priority: 1 });
+      if (msg) chrome.notifications.create("shadow-" + k, { type: "basic", iconUrl: chrome.runtime.getURL("icons/icon128.png"), title: msg[0], message: msg[1], priority: 1 });
     }
     if (changed) await chrome.storage.local.set({ shadowRemindFired: fired });
   } catch (e) { /* notifications unavailable — ignore */ }
@@ -152,7 +152,7 @@ async function sendHabitAndGoalReminders(g) {
   const plan = ShadowRemindCore.planReminders(Date.now(), cfg, g.shadowSummary, g.shadowRemindState2);
   await chrome.storage.local.set({ shadowRemindState2: plan.state });
   for (const n of plan.fire) {
-    const opts = { type: "basic", iconUrl: "icons/icon128.png", title: n.title, message: n.message, priority: 2, buttons: (n.buttons || []).map((t) => ({ title: t })) };
+    const opts = { type: "basic", iconUrl: chrome.runtime.getURL("icons/icon128.png"), title: n.title, message: n.message, priority: 2, buttons: (n.buttons || []).map((t) => ({ title: t })) };
     // clear first so a repeated reminder with the same id alerts again instead of silently updating
     await new Promise((res) => { try { chrome.notifications.clear(n.id, () => { chrome.notifications.create(n.id, opts, () => { void chrome.runtime.lastError; res(); }); }); } catch (e) { res(); } });
   }
